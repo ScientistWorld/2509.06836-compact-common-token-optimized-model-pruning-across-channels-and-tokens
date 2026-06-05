@@ -5,6 +5,7 @@
 - Paper analysis is complete for the core claim.
 - The environment now contains a direct COMPACT implementation for Qwen2.5-0.5B: tail vocabulary removal, common-token weighted squared FFN activation scoring, per-layer FFN intermediate channel pruning, and standard Hugging Face model export.
 - The method implementation now also exposes an `act2` activation-importance mode for the same vocabulary and FFN-size target, enabling a direct ablation against COMPACT's common-token weighting.
+- The continuation audit verified the existing implementation, evaluation separation, scoring files, scripts, and environment setup. No surrogate method or hardcoded score path was found.
 - Data/model downloads are staged under `data/downloads/`: Qwen2.5-0.5B, C4 calibration text, and HellaSwag/ARC-Challenge/ARC-Easy/PIQA/WinoGrande/MMLU resources.
 - `scripts/reproduce.sh` runs the dense baseline scorer, COMPACT method, and evaluator. The first compute job confirmed that the paper's algorithm executes end to end on the reduced setting.
 - Entry-point scripts no longer contain the stale template commands that caused the first job to exit after producing scores.
@@ -25,7 +26,7 @@
 ## Remaining
 
 - Core claim plus expanded multiple-choice coverage is complete.
-- The next submitted job will score the ACT2 ablation at the same Qwen2.5-0.5B compression target. If COMPACT outperforms it under the same structural constraints, this will support the paper's common-token weighting ablation.
+- The next submitted job will score the ACT2 ablation at the same Qwen2.5-0.5B compression target. If COMPACT outperforms it under the same structural constraints, this will support the paper's common-token weighting ablation and may justify `secondary_claims`.
 - Further expansion would add GSM8K generation, additional target compression ratios, or additional model families.
 
 ## Issues
