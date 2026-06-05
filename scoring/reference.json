@@ -1,0 +1,55 @@
+{
+  "experiments": {
+    "qwen25_05b_35pct": {
+      "description": "Qwen2.5-0.5B core 35% compression benchmark: downstream retention under parameter, vocabulary, and FFN-width constraints.",
+      "weight": 1.0,
+      "primary_metric": "downstream_avg",
+      "metrics": {
+        "downstream_avg": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "downstream_retention_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "param_count_m": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "pruning_ratio_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "vocab_size": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "intermediate_size": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        }
+      },
+      "results": {
+        "dense_qwen25_05b": {
+          "type": "baseline",
+          "downstream_avg": 50.2,
+          "downstream_retention_pct": 100.0,
+          "param_count_m": 494,
+          "pruning_ratio_pct": 0.0,
+          "vocab_size": 151936,
+          "intermediate_size": 4864
+        },
+        "compact_qwen25_05b_35pct": {
+          "type": "proposed",
+          "downstream_avg": 35.3,
+          "downstream_retention_pct": 70.4,
+          "param_count_m": 311,
+          "pruning_ratio_pct": 37.04,
+          "vocab_size": 49536,
+          "intermediate_size": 3456
+        }
+      }
+    }
+  }
+}

@@ -1,17 +1,32 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a pretrained small language model be structurally compressed by about one
+third while preserving useful downstream task performance and remaining easy to
+serve with standard decoder-only transformer tooling?
+
+The benchmark focuses on Qwen2.5-0.5B at the roughly 35% compression setting.
+The scientific problem is not only to maximize benchmark accuracy after
+compression, but to do so under a concrete model-size budget and with a
+well-defined compressed vocabulary and feed-forward width.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Small language models are attractive for edge, classroom, private, and
+low-latency deployments, but they have less spare capacity than larger models.
+A successful compression method should reduce storage and inference memory
+without reducing the model to random-choice behavior on knowledge, reasoning,
+and commonsense tasks.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should:
+
+- Retain as much average downstream accuracy as possible across the seven-task
+  evaluation suite.
+- Demonstrate retention relative to the dense Qwen2.5-0.5B reference model.
+- Actually meet the intended compression setting, measured by parameter count,
+  pruning ratio, vocabulary size, and FFN intermediate size.
+- Produce a standard usable causal language model rather than a benchmark-only
+  wrapper.
