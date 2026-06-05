@@ -8,17 +8,22 @@
 - `scripts/reproduce.sh` runs the dense baseline scorer, COMPACT method, and evaluator. The first compute job confirmed that the paper's algorithm executes end to end on the reduced setting.
 - Entry-point scripts no longer contain the stale template commands that caused the first job to exit after producing scores.
 - The corrected COMPACT run completed successfully and satisfies both sides of the core claim: downstream retention under the target parameter, vocabulary, and FFN-width constraints.
+- The audit continuation expanded the benchmark from four to six paper multiple-choice tasks by adding ARC-Challenge and PIQA. The expanded compute job completed with exit code 0.
 
 ## Results
 
 - Corrected smoke job on 24 examples per task and 32 calibration samples: dense average 43.75, COMPACT average 32.29, retention 73.81%, 311.45M parameters, 36.96% pruning, vocab size 49,536, intermediate size 3,456.
 - Larger verification job on 128 examples per task and 256 calibration samples: dense average 47.27, COMPACT average 38.48, retention 81.40%, 311.45M parameters, 36.96% pruning, vocab size 49,536, intermediate size 3,456.
-- Paper reference target for Qwen2.5-0.5B at the 35% setting: downstream average 35.3, retention 70.4%, 311M parameters, 37.04% pruning, vocab size 49,536, intermediate size 3,456.
+- Expanded six-task job on 128 examples per task and 256 calibration samples: dense average 49.48, COMPACT average 41.54, retention 83.95%, 311.45M parameters, 36.96% pruning, vocab size 49,536, intermediate size 3,456.
+- Expanded six-task per-task accuracies:
+  - Dense: ARC-Challenge 34.38, ARC-Easy 57.03, HellaSwag 42.19, MMLU 35.94, PIQA 73.44, WinoGrande 53.91.
+  - COMPACT: ARC-Challenge 25.78, ARC-Easy 39.06, HellaSwag 33.59, MMLU 25.00, PIQA 69.53, WinoGrande 56.25.
+- Paper reference target for Qwen2.5-0.5B at the 35% setting on the same six multiple-choice tasks: downstream average 41.12, retention 78.0%, 311M parameters, 37.04% pruning, vocab size 49,536, intermediate size 3,456.
 - `python validate.py --compare` passes with the corrected `scoring/scores.json`.
 
 ## Remaining
 
-- Core claim reproduction is complete.
+- Core claim plus expanded multiple-choice coverage is complete.
 - Further expansion would add GSM8K generation, additional target compression ratios, or additional model families.
 
 ## Issues
@@ -30,6 +35,7 @@
 - The first COMPACT export untied Qwen2.5-0.5B's input/output embeddings and therefore underreported pruning. Fixed by detecting `tie_word_embeddings` and retying weights after vocabulary pruning.
 - The corrected job stderr contains only scheduler retry notices and Transformers cache deprecation warnings; the job itself completed with exit code 0.
 - The larger verification job completed with exit code 0; stderr contains only Transformers cache deprecation warnings.
+- The expanded six-task job completed with exit code 0; stderr contains only Transformers cache deprecation warnings.
 
 ## Deviations from Paper
 

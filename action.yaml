@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run expanded six-task multiple-choice reproduction for COMPACT Qwen2.5-0.5B at the 35% pruning setting after adding ARC-Challenge and PIQA evaluation coverage."
+milestone: core_claim_plus
+notes: "Expanded six-task multiple-choice reproduction completed successfully. COMPACT reached 41.54 average and 83.95% dense retention at 36.96% pruning with the paper's 49,536 vocabulary and 3,456 FFN intermediate targets."
