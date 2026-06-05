@@ -45,4 +45,4 @@
 - Submitting a CPU test job to compute the new secondary metric before claiming `secondary_claims`.
 
 ## Stop Justification
-- Current submitted milestone remains `core_claim_plus` until the secondary retokenization job completes.
+- Completed at milestone `core_claim_plus`.
