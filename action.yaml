@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "Smoke-test COMPACT end to end on Qwen2.5-0.5B: dense scoring, common-token ACT2 pruning, pruned scoring, and evaluation on a small benchmark subset."
