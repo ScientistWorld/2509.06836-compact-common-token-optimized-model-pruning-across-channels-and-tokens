@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-05 04:36] - none
+- Read the COMPACT paper and identified the core algorithm: rare-token vocabulary pruning plus common-token weighted ACT2 FFN channel pruning.
+- Implemented the reproduction environment and downloaded Qwen2.5-0.5B, benchmark shards, and C4 calibration text.
+- Prepared the first compute job to run dense baseline scoring, COMPACT pruning, pruned-model scoring, and evaluation.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

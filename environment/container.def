@@ -16,15 +16,8 @@
 # Only OS-level packages (apt-get) belong in %post.
 # Putting pip install in %post is the #1 cause of build failures.
 
-# --- CPU-only base (default) ---
 Bootstrap: docker
-From: python:3.11-slim
-
-# --- GPU / CUDA base (uncomment if your paper needs GPU) ---
-# Bootstrap: docker
-# From: nvidia/cuda:12.1.0-runtime-ubuntu22.04
-# Use 'runtime' (~1 GB) unless you need to compile CUDA code,
-# in which case use 'devel' (~4 GB).
+From: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
 
 %files
     # Data that the agent can see (training data + test features only)
@@ -62,3 +55,5 @@ From: python:3.11-slim
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
+    export HF_HUB_OFFLINE=1
+    export TRANSFORMERS_OFFLINE=1
