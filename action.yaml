@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added hidden non-train test selection plus worst-task and answer-balanced metrics; completed static leakage/script checks. Notes: see DESIGN_NOTES.md for runner concerns about small slice variance."
+notes: "CPU scoring job: run evaluate_train.sh then evaluate_test.sh over saved final prediction artifacts; inspect score gaps after completion."
