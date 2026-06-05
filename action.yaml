@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Audit restored core_claim_plus. Submit the pending ACT2 ablation at the same Qwen2.5-0.5B 35% compression target, then rescore dense, COMPACT, and ACT2 outputs."
+notes: "No ACT2 job artifact exists yet. Submit scripts/run.sh to run the pending ACT2 ablation at the same Qwen2.5-0.5B 35% compression target and rescore dense, COMPACT, and ACT2 outputs."
