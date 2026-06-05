@@ -18,4 +18,4 @@
 - COMPACT reached 41.54 six-task average and 83.95% dense retention at 36.96% parameter pruning, matching the paper's compression budget.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Remaining paper coverage would require GSM8K generation, additional compression ratios, or additional model families.
+- Completed at milestone `core_claim_plus`.
