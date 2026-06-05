@@ -30,5 +30,10 @@
 - COMPACT pruned Qwen2.5-0.5B to 311.45M parameters with 36.96% pruning, vocab size 49,536, and FFN intermediate size 3,456, matching the paper's 35% target constraints.
 - On the reduced four-task evaluation slice, dense Qwen2.5-0.5B scored 43.75 average and COMPACT scored 32.29 average, for 73.81% retention versus the paper's 70.4% reported retention.
 
+### [2026-06-05 05:04] - core_claim
+- A larger verification job completed with the paper's 256 C4 calibration samples and 128 examples per downstream task.
+- The final tracked score is dense 47.27 average versus COMPACT 38.48 average, for 81.40% retention.
+- The compressed model remains at 311.45M parameters and 36.96% pruning, so the quality gain did not come from relaxing the paper's compression constraints.
+
 ## Stop Justification
-- Not stopped.
+- Reached `core_claim` with a reusable environment, validated scores, and a completed larger verification run. Higher milestones would require adding more paper settings, such as the full seven-task evaluation suite, additional compression ratios, or additional model families.

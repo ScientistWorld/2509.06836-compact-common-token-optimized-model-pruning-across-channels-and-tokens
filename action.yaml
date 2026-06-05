@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim
-notes: "Run a larger COMPACT verification using the paper's 256 C4 calibration samples and 128 examples per downstream task to reduce noise while keeping the same 35% Qwen2.5-0.5B target."
+notes: "Reproduced COMPACT's core claim on Qwen2.5-0.5B at the 35% setting: 81.40% downstream retention with 311.45M parameters, 36.96% pruning, vocab 49,536, and FFN intermediate size 3,456. Environment packaged and validated."
