@@ -33,5 +33,11 @@
 - Regenerated `scoring/scores.json` from completed dense and COMPACT prediction artifacts.
 - Re-ran `scripts/evaluate.sh`, source syntax checks, and `python validate.py --compare`; all checks pass.
 
+### [2026-06-05 06:20] - core_claim_plus
+- Completed final verification for gym readiness.
+- Removed a method-workflow detail from the method-agnostic experiment description.
+- Made default evaluation metadata loading more reusable for future method outputs.
+- Verified download URLs, standalone scoring, train/test scoring structure, and milestone/action alignment.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

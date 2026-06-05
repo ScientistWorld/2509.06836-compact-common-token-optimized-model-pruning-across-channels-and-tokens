@@ -24,40 +24,67 @@ META_PATHS = {
 }
 
 
-def _load_meta(method: str) -> dict:
-    if method in META_PATHS:
-        path = META_PATHS[method]
-        if path.exists():
-            return json.loads(path.read_text())
-    if method == "dense_qwen25_05b":
-        path = Path("data/downloads/models/Qwen2.5-0.5B/config.json")
-        if path.exists():
-            config = json.loads(path.read_text())
-            vocab_size = int(config.get("vocab_size", 151936))
-            hidden_size = int(config.get("hidden_size", 896))
-            intermediate_size = int(config.get("intermediate_size", 4864))
-            num_layers = int(config.get("num_hidden_layers", 24))
-            num_heads = int(config.get("num_attention_heads", 14))
-            num_kv_heads = int(config.get("num_key_value_heads", num_heads))
-            head_dim = int(config.get("head_dim", hidden_size // num_heads))
-            tied = bool(config.get("tie_word_embeddings", True))
-
-            vocab_params = vocab_size * hidden_size * (1 if tied else 2)
-            attn_params = num_layers * (
-                hidden_size * (num_heads * head_dim)
-                + 2 * hidden_size * (num_kv_heads * head_dim)
-                + (num_heads * head_dim) * hidden_size
-            )
-            ffn_params = num_layers * 3 * hidden_size * intermediate_size
-            norm_params = num_layers * 2 * hidden_size + hidden_size
-            param_count_m = (vocab_params + attn_params + ffn_params + norm_params) / 1e6
-            return {
-                "param_count_M": param_count_m,
-                "pruning_ratio": 0.0,
-                "target_vocab_size": vocab_size,
-                "target_intermediate_size": intermediate_size,
-            }
+def _load_json(path: Path) -> dict:
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
     return {}
+
+
+def _sidecar_meta(method: str, source_path: Path) -> dict:
+    candidates = [
+        source_path.with_suffix(".meta.json"),
+        Path("tmp/predictions") / f"{source_path.stem}.meta.json",
+        Path("checkpoints") / method / "compact_meta.json",
+        Path("checkpoints") / method / "meta.json",
+    ]
+    if method in META_PATHS:
+        candidates.append(META_PATHS[method])
+    for path in candidates:
+        data = _load_json(path)
+        if data:
+            return data
+    return {}
+
+
+def _dense_meta() -> dict:
+    path = Path("data/downloads/models/Qwen2.5-0.5B/config.json")
+    config = _load_json(path)
+    if config:
+        vocab_size = int(config.get("vocab_size", 151936))
+        hidden_size = int(config.get("hidden_size", 896))
+        intermediate_size = int(config.get("intermediate_size", 4864))
+        num_layers = int(config.get("num_hidden_layers", 24))
+        num_heads = int(config.get("num_attention_heads", 14))
+        num_kv_heads = int(config.get("num_key_value_heads", num_heads))
+        head_dim = int(config.get("head_dim", hidden_size // num_heads))
+        tied = bool(config.get("tie_word_embeddings", True))
+
+        vocab_params = vocab_size * hidden_size * (1 if tied else 2)
+        attn_params = num_layers * (
+            hidden_size * (num_heads * head_dim)
+            + 2 * hidden_size * (num_kv_heads * head_dim)
+            + (num_heads * head_dim) * hidden_size
+        )
+        ffn_params = num_layers * 3 * hidden_size * intermediate_size
+        norm_params = num_layers * 2 * hidden_size + hidden_size
+        param_count_m = (vocab_params + attn_params + ffn_params + norm_params) / 1e6
+        return {
+            "param_count_M": param_count_m,
+            "pruning_ratio": 0.0,
+            "target_vocab_size": vocab_size,
+            "target_intermediate_size": intermediate_size,
+        }
+    return {}
+
+
+def _load_meta(method: str, source_path: Path) -> dict:
+    if method in META_PATHS:
+        data = _load_json(META_PATHS[method])
+        if data:
+            return data
+    if method == "dense_qwen25_05b":
+        return _dense_meta()
+    return _sidecar_meta(method, source_path)
 
 
 def _row_meta(rows: list[dict]) -> dict:
@@ -76,6 +103,7 @@ def _row_meta(rows: list[dict]) -> dict:
 def evaluate(prediction_files: list[Path], output: Path) -> dict:
     ignored_methods = {"random"}
     grouped: dict[str, list[dict]] = defaultdict(list)
+    sources: dict[str, Path] = {}
     for path in prediction_files:
         rows = _read_jsonl(path)
         if not rows and any(ch in str(path) for ch in "*?[]"):
@@ -84,6 +112,7 @@ def evaluate(prediction_files: list[Path], output: Path) -> dict:
             if row["method"] in ignored_methods:
                 continue
             grouped[row["method"]].append(row)
+            sources.setdefault(row["method"], path)
     if not grouped:
         raise ValueError("No prediction rows found; run scripts/baseline.sh and scripts/method.sh before evaluation.")
 
@@ -108,7 +137,11 @@ def evaluate(prediction_files: list[Path], output: Path) -> dict:
         avg = sum(task_acc.values()) / max(len(task_acc), 1)
         task_floor = min(task_acc.values()) if task_acc else 0.0
         answer_balanced_avg = sum(balanced_task_acc.values()) / max(len(balanced_task_acc), 1)
-        meta = _load_meta(method) or _row_meta(rows)
+        row_meta = _row_meta(rows)
+        if any(float(row_meta.get(k, 0.0) or 0.0) for k in row_meta):
+            meta = row_meta
+        else:
+            meta = _load_meta(method, sources.get(method, Path("tmp/predictions") / f"{method}.jsonl"))
         results[method] = {
             "downstream_avg": avg,
             "worst_task_accuracy": task_floor,
