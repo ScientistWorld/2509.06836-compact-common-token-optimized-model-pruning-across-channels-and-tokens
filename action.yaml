@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed: workspace is ready for gym use at core_claim_plus; validation, URL checks, and reusable evaluation checks pass."
+notes: "CPU test job to refresh scoring/scores.json with the new Table 4 retokenization secondary metric, then rerun train/test score slices."
