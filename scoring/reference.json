@@ -2,7 +2,7 @@
   "experiments": {
     "qwen25_05b_35pct": {
       "description": "Qwen2.5-0.5B core 35% compression benchmark on the six multiple-choice tasks from Table 2, with parameter, vocabulary, and FFN-width constraints.",
-      "weight": 1.0,
+      "weight": 0.8,
       "primary_metric": "downstream_avg",
       "metrics": {
         "downstream_avg": {
@@ -64,6 +64,44 @@
           "pruning_ratio_pct": 37.04,
           "vocab_size": 49536,
           "intermediate_size": 3456
+        }
+      }
+    },
+    "qwen25_05b_retokenization_35pct": {
+      "description": "Table 4 vocabulary-pruning side effect: percentage of words retokenized after reducing Qwen2.5-0.5B vocabulary to about 50k tokens.",
+      "weight": 0.2,
+      "primary_metric": "mean_retokenized_pct",
+      "metrics": {
+        "mean_retokenized_pct": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean retokenized-word percentage across the reproduced text sources."
+        },
+        "mmlu_retokenized_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "hellaswag_retokenized_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "winogrande_retokenized_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "arc_challenge_retokenized_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "arc_easy_retokenized_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "piqa_retokenized_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "c4_retokenized_pct": {"higher_is_better": false, "coefficient": -0.2},
+        "vocab_size": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Retained tokenizer vocabulary size for the pruned artifact."
+        }
+      },
+      "results": {
+        "compact_qwen25_05b_35pct": {
+          "type": "proposed",
+          "mean_retokenized_pct": 4.4185714286,
+          "mmlu_retokenized_pct": 4.43,
+          "hellaswag_retokenized_pct": 3.48,
+          "winogrande_retokenized_pct": 5.01,
+          "arc_challenge_retokenized_pct": 3.82,
+          "arc_easy_retokenized_pct": 3.95,
+          "piqa_retokenized_pct": 5.68,
+          "c4_retokenized_pct": 4.56,
+          "vocab_size": 49536
         }
       }
     }

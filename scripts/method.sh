@@ -28,8 +28,8 @@ if [ "${RUN_ACT2_ABLATION:-0}" = "1" ]; then
     python -m method.compact_prune \
       --model-dir data/downloads/models/Qwen2.5-0.5B \
       --output-dir checkpoints/qwen2.5-0.5b-act2-35 \
-      --target-vocab-size 49536 \
-      --target-intermediate-size 3456 \
+      --target-vocab-size 131584 \
+      --target-intermediate-size 2304 \
       --calibration-samples "${CALIBRATION_SAMPLES:-64}" \
       --max-length "${CALIBRATION_MAX_LENGTH:-128}" \
       --importance-mode act2

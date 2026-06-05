@@ -39,5 +39,10 @@
 - Made default evaluation metadata loading more reusable for future method outputs.
 - Verified download URLs, standalone scoring, train/test scoring structure, and milestone/action alignment.
 
+### [2026-06-05 06:31] - core_claim_plus
+- Added a Table 4 retokenization evaluator that scores the pruned tokenizer artifact against the dense tokenizer without importing method code.
+- Updated the scoring reference and targets to include the vocabulary-pruning side-effect claim.
+- Submitting a CPU test job to compute the new secondary metric before claiming `secondary_claims`.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Current submitted milestone remains `core_claim_plus` until the secondary retokenization job completes.
