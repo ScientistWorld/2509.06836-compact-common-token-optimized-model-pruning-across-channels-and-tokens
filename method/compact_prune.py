@@ -70,7 +70,15 @@ def _prune_tokenizer(tokenizer_dir: Path, out_dir: Path, target_vocab_size: int)
                 dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
 
 
-def collect_common_act2(model, tokenizer, texts: list[str], target_vocab_size: int, max_length: int, device: torch.device) -> list[torch.Tensor]:
+def collect_activation_scores(
+    model,
+    tokenizer,
+    texts: list[str],
+    target_vocab_size: int,
+    max_length: int,
+    device: torch.device,
+    importance_mode: str,
+) -> list[torch.Tensor]:
     layers = model.model.layers
     scores = [torch.zeros(layer.mlp.up_proj.out_features, dtype=torch.float64) for layer in layers]
     current_mask: torch.Tensor | None = None
@@ -84,7 +92,13 @@ def collect_common_act2(model, tokenizer, texts: list[str], target_vocab_size: i
                 return
             with torch.no_grad():
                 act = F.silu(module.gate_proj(x)) * module.up_proj(x)
-                weighted = act.pow(2) * mask.unsqueeze(-1).to(act.dtype)
+                if importance_mode == "common_act2":
+                    token_weight = mask.unsqueeze(-1).to(act.dtype)
+                elif importance_mode == "act2":
+                    token_weight = torch.ones((*act.shape[:2], 1), device=act.device, dtype=act.dtype)
+                else:
+                    raise ValueError(f"Unsupported importance mode: {importance_mode}")
+                weighted = act.pow(2) * token_weight
                 scores[layer_idx] += weighted.sum(dim=(0, 1)).detach().double().cpu()
         return hook
 
@@ -105,7 +119,15 @@ def collect_common_act2(model, tokenizer, texts: list[str], target_vocab_size: i
     return [s.float() for s in scores]
 
 
-def prune_compact(model_dir: Path, output_dir: Path, target_vocab_size: int, target_intermediate_size: int, calibration_samples: int, max_length: int) -> dict:
+def prune_compact(
+    model_dir: Path,
+    output_dir: Path,
+    target_vocab_size: int,
+    target_intermediate_size: int,
+    calibration_samples: int,
+    max_length: int,
+    importance_mode: str,
+) -> dict:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dtype = torch.float16 if device.type == "cuda" else torch.float32
     tokenizer = AutoTokenizer.from_pretrained(model_dir, trust_remote_code=True)
@@ -115,7 +137,7 @@ def prune_compact(model_dir: Path, output_dir: Path, target_vocab_size: int, tar
 
     texts = load_calibration_texts(calibration_samples)
     started = time.time()
-    scores = collect_common_act2(model, tokenizer, texts, target_vocab_size, max_length, device)
+    scores = collect_activation_scores(model, tokenizer, texts, target_vocab_size, max_length, device, importance_mode)
 
     with torch.no_grad():
         for layer, layer_scores in zip(model.model.layers, scores):
@@ -151,6 +173,7 @@ def prune_compact(model_dir: Path, output_dir: Path, target_vocab_size: int, tar
         "target_vocab_size": target_vocab_size,
         "target_intermediate_size": target_intermediate_size,
         "calibration_samples": len(texts),
+        "importance_mode": importance_mode,
         "pruning_seconds": time.time() - started,
     }
     (output_dir / "compact_meta.json").write_text(json.dumps(meta, indent=2))
@@ -165,6 +188,7 @@ def main() -> None:
     parser.add_argument("--target-intermediate-size", type=int, default=3456)
     parser.add_argument("--calibration-samples", type=int, default=64)
     parser.add_argument("--max-length", type=int, default=128)
+    parser.add_argument("--importance-mode", choices=["common_act2", "act2"], default="common_act2")
     args = parser.parse_args()
     print(json.dumps(prune_compact(**vars(args)), indent=2))
 

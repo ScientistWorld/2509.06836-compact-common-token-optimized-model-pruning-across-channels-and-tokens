@@ -18,9 +18,15 @@ def _read_jsonl(path: Path) -> list[dict]:
     return rows
 
 
+META_PATHS = {
+    "compact_qwen25_05b_35pct": Path("checkpoints/qwen2.5-0.5b-compact-35/compact_meta.json"),
+    "act2_qwen25_05b_35pct": Path("checkpoints/qwen2.5-0.5b-act2-35/compact_meta.json"),
+}
+
+
 def _load_meta(method: str) -> dict:
-    if method == "compact_qwen25_05b_35pct":
-        path = Path("checkpoints/qwen2.5-0.5b-compact-35/compact_meta.json")
+    if method in META_PATHS:
+        path = META_PATHS[method]
         if path.exists():
             return json.loads(path.read_text())
     if method == "dense_qwen25_05b":
@@ -55,7 +61,7 @@ def _load_meta(method: str) -> dict:
 
 
 def evaluate(prediction_files: list[Path], output: Path) -> dict:
-    scored_methods = {"dense_qwen25_05b", "compact_qwen25_05b_35pct"}
+    scored_methods = {"dense_qwen25_05b", "compact_qwen25_05b_35pct", "act2_qwen25_05b_35pct"}
     grouped: dict[str, list[dict]] = defaultdict(list)
     for path in prediction_files:
         for row in _read_jsonl(path):
@@ -84,9 +90,10 @@ def evaluate(prediction_files: list[Path], output: Path) -> dict:
         }
 
     dense = "dense_qwen25_05b"
-    compact = "compact_qwen25_05b_35pct"
-    if dense in results and compact in results and results[dense]["downstream_avg"] > 0:
-        results[compact]["downstream_retention_pct"] = 100.0 * results[compact]["downstream_avg"] / results[dense]["downstream_avg"]
+    if dense in results and results[dense]["downstream_avg"] > 0:
+        for method in results:
+            if method != dense:
+                results[method]["downstream_retention_pct"] = 100.0 * results[method]["downstream_avg"] / results[dense]["downstream_avg"]
     if dense in results:
         results[dense]["downstream_retention_pct"] = 100.0
 
