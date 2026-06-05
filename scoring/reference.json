@@ -1,7 +1,7 @@
 {
   "experiments": {
     "qwen25_05b_35pct": {
-      "description": "Qwen2.5-0.5B core 35% compression benchmark: downstream retention under parameter, vocabulary, and FFN-width constraints.",
+      "description": "Qwen2.5-0.5B core 35% compression benchmark on the six multiple-choice tasks from Table 2, with parameter, vocabulary, and FFN-width constraints.",
       "weight": 1.0,
       "primary_metric": "downstream_avg",
       "metrics": {
@@ -33,7 +33,7 @@
       "results": {
         "dense_qwen25_05b": {
           "type": "baseline",
-          "downstream_avg": 50.2,
+          "downstream_avg": 52.7166666667,
           "downstream_retention_pct": 100.0,
           "param_count_m": 494,
           "pruning_ratio_pct": 0.0,
@@ -42,8 +42,8 @@
         },
         "compact_qwen25_05b_35pct": {
           "type": "proposed",
-          "downstream_avg": 35.3,
-          "downstream_retention_pct": 70.4,
+          "downstream_avg": 41.1166666667,
+          "downstream_retention_pct": 78.0,
           "param_count_m": 311,
           "pruning_ratio_pct": 37.04,
           "vocab_size": 49536,

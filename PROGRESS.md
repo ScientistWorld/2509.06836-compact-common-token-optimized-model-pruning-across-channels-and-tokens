@@ -4,7 +4,7 @@
 
 - Paper analysis is complete for the core claim.
 - The environment now contains a direct COMPACT implementation for Qwen2.5-0.5B: tail vocabulary removal, common-token weighted squared FFN activation scoring, per-layer FFN intermediate channel pruning, and standard Hugging Face model export.
-- Data/model downloads are staged under `data/downloads/`: Qwen2.5-0.5B, C4 calibration text, and HellaSwag/ARC-Easy/WinoGrande/MMLU shards.
+- Data/model downloads are staged under `data/downloads/`: Qwen2.5-0.5B, C4 calibration text, and HellaSwag/ARC-Challenge/ARC-Easy/PIQA/WinoGrande/MMLU resources.
 - `scripts/reproduce.sh` runs the dense baseline scorer, COMPACT method, and evaluator. The first compute job confirmed that the paper's algorithm executes end to end on the reduced setting.
 - Entry-point scripts no longer contain the stale template commands that caused the first job to exit after producing scores.
 - The corrected COMPACT run completed successfully and satisfies both sides of the core claim: downstream retention under the target parameter, vocabulary, and FFN-width constraints.
@@ -19,7 +19,7 @@
 ## Remaining
 
 - Core claim reproduction is complete.
-- Further expansion would add more of the paper's seven downstream tasks, additional target compression ratios, or additional model families.
+- Further expansion would add GSM8K generation, additional target compression ratios, or additional model families.
 
 ## Issues
 
@@ -50,5 +50,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
-- Evaluation scale: the current benchmark uses four downstream multiple-choice tasks instead of the paper's full seven-task LM Evaluation Harness suite. This preserves the evaluation style while keeping the environment lightweight.
+- Evaluation scale: the current benchmark uses the six multiple-choice downstream tasks from the paper and omits GSM8K generation. This preserves the classification evaluation style while keeping the environment lightweight.
 - Calibration scale: the final default run uses the paper's 256 C4 calibration samples.

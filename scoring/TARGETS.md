@@ -2,8 +2,9 @@
 
 ## Primary: qwen25_05b_35pct
 
-Tests whether a compressed Qwen2.5-0.5B model preserves downstream benchmark
-performance at the paper's high-compression small-model setting.
+Tests whether a compressed Qwen2.5-0.5B model preserves downstream
+multiple-choice benchmark performance at the paper's high-compression
+small-model setting.
 
 - **Benefit metrics:** `downstream_avg` and `downstream_retention_pct` are
   higher-is-better.
@@ -11,5 +12,5 @@ performance at the paper's high-compression small-model setting.
   and `intermediate_size` confirm that the submitted model actually matches the
   intended compression regime.
 - **How to run:** evaluate the dense and compressed models on MMLU, HellaSwag,
-  WinoGrande, and ARC-Easy, then compute the task average and retention against
-  the dense reference.
+  WinoGrande, ARC-Challenge, ARC-Easy, and PIQA, then compute the task average
+  and retention against the dense reference.

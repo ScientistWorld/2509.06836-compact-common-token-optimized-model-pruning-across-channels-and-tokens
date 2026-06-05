@@ -61,7 +61,7 @@ def main() -> None:
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--method-name", required=True)
-    parser.add_argument("--tasks", nargs="+", default=["hellaswag", "arc_easy", "winogrande", "mmlu"])
+    parser.add_argument("--tasks", nargs="+", default=["hellaswag", "arc_challenge", "arc_easy", "piqa", "winogrande", "mmlu"])
     parser.add_argument("--max-examples", type=int, default=32)
     parser.add_argument("--max-length", type=int, default=384)
     args = parser.parse_args()

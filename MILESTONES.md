@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -13,4 +13,4 @@
 - COMPACT retained 81.4% of dense task accuracy while meeting the parameter, vocabulary, and FFN-width constraints.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Continuing audit reset; expanded six-task run pending.

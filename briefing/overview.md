@@ -12,14 +12,15 @@
 The paper studies how to reduce memory and serving cost for language models,
 with special attention to small models where conventional pruning methods often
 collapse. COMPACT targets two parameter groups: vocabulary-facing embedding/LM
-head rows and FFN intermediate channels. The core evaluation reports downstream
-accuracy on seven language benchmarks while also tracking whether the model
-actually meets the intended compression budget.
+head rows and FFN intermediate channels. The runnable reproduction reports
+downstream accuracy on the paper's six multiple-choice benchmarks while also
+tracking whether the model actually meets the intended compression budget.
 
 ## Key Results
 
 - On Qwen2.5-0.5B at the core 35% setting, COMPACT reports 311M parameters,
-  37.04% pruning, 35.3 downstream average, and 70.4% retention.
+  37.04% pruning, 41.12 six-task multiple-choice average, and 78.0%
+  retention.
 - The same setting reduces vocabulary size from 151,936 to 49,536 and FFN
   intermediate size from 4,864 to 3,456.
 - On small models, COMPACT reports higher average task performance than

@@ -11,7 +11,7 @@ from data.tasks import load_tasks
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=Path("tmp/predictions/random.jsonl"))
-    parser.add_argument("--tasks", nargs="+", default=["hellaswag", "arc_easy", "winogrande", "mmlu"])
+    parser.add_argument("--tasks", nargs="+", default=["hellaswag", "arc_challenge", "arc_easy", "piqa", "winogrande", "mmlu"])
     parser.add_argument("--max-examples", type=int, default=32)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()

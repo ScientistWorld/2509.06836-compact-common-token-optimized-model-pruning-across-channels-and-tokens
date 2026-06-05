@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -57,6 +58,20 @@ def load_arc_easy(max_examples: int | None = None) -> list[MultipleChoiceExample
     return out
 
 
+def load_arc_challenge(max_examples: int | None = None) -> list[MultipleChoiceExample]:
+    path = DOWNLOADS / "benchmarks" / "arc_challenge" / "validation.parquet"
+    out = []
+    for i, row in enumerate(_limit(_read_parquet(path), max_examples)):
+        labels = list(row["choices"]["label"])
+        texts = [str(x) for x in row["choices"]["text"]]
+        answer = str(row["answerKey"])
+        if answer not in labels:
+            continue
+        prompt = "Question: " + str(row["question"]) + "\nAnswer:"
+        out.append(MultipleChoiceExample("arc_challenge", str(row.get("id", i)), prompt, texts, labels.index(answer)))
+    return out
+
+
 def load_winogrande(max_examples: int | None = None) -> list[MultipleChoiceExample]:
     path = DOWNLOADS / "benchmarks" / "winogrande" / "validation.parquet"
     out = []
@@ -65,6 +80,20 @@ def load_winogrande(max_examples: int | None = None) -> list[MultipleChoiceExamp
         before, after = sentence.split("_", 1)
         choices = [before + str(row["option1"]) + after, before + str(row["option2"]) + after]
         out.append(MultipleChoiceExample("winogrande", str(row.get("qID", i)), "", choices, int(row["answer"]) - 1))
+    return out
+
+
+def load_piqa(max_examples: int | None = None) -> list[MultipleChoiceExample]:
+    zip_path = DOWNLOADS / "benchmarks" / "piqa" / "physicaliqa-train-dev.zip"
+    out = []
+    with zipfile.ZipFile(zip_path) as zf:
+        rows = zf.read("physicaliqa-train-dev/dev.jsonl").decode("utf-8").splitlines()
+        labels = zf.read("physicaliqa-train-dev/dev-labels.lst").decode("utf-8").splitlines()
+    for i, (line, label) in enumerate(_limit(zip(rows, labels), max_examples)):
+        row = json.loads(line)
+        prompt = "Question: " + str(row["goal"]) + "\nAnswer:"
+        choices = [str(row["sol1"]), str(row["sol2"])]
+        out.append(MultipleChoiceExample("piqa", str(i), prompt, choices, int(label)))
     return out
 
 
@@ -83,7 +112,9 @@ def load_mmlu(max_examples: int | None = None) -> list[MultipleChoiceExample]:
 
 TASK_LOADERS = {
     "hellaswag": load_hellaswag,
+    "arc_challenge": load_arc_challenge,
     "arc_easy": load_arc_easy,
+    "piqa": load_piqa,
     "winogrande": load_winogrande,
     "mmlu": load_mmlu,
 }

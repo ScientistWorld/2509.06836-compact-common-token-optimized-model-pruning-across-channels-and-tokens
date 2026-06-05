@@ -23,8 +23,8 @@ and commonsense tasks.
 
 A successful solution should:
 
-- Retain as much average downstream accuracy as possible across the seven-task
-  evaluation suite.
+- Retain as much average downstream accuracy as possible across the six-task
+  multiple-choice evaluation suite.
 - Demonstrate retention relative to the dense Qwen2.5-0.5B reference model.
 - Actually meet the intended compression setting, measured by parameter count,
   pruning ratio, vocabulary size, and FFN intermediate size.
