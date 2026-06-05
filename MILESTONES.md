@@ -29,4 +29,4 @@
 - Fixed evaluator missing-input behavior so absent prediction files cannot silently overwrite `scoring/scores.json` with empty results.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Further expansion would require an additional successful compute submission for ACT2/GSM8K/extra ratios, but the required core reproduction and reusable environment are complete.
+- Completed at milestone `core_claim_plus`.
