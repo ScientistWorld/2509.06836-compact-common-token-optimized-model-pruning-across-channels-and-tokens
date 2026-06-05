@@ -478,6 +478,56 @@ comparisons against uncompressed or differently compressed models misleading.
 
 </details>
 
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 05:24] - core_claim_plus
+- Verified the existing COMPACT reproduction with `python validate.py --compare`.
+- Confirmed the expanded six-task Qwen2.5-0.5B 35% compression run supports the core claim beyond the minimum setting.
+
+### [2026-06-05 05:31] - core_claim_plus
+- Added an ACT2 importance-mode ablation path for the same vocabulary and FFN-width target.
+- Submitting a GPU job to compute the ablation before considering secondary-claim progress.
+
+### [2026-06-05 05:43] - core_claim_plus
+- Audited the current workspace after milestone reset.
+- Verified that COMPACT is implemented as the paper's rare-token vocabulary pruning plus common-token-weighted FFN channel pruning.
+- Confirmed `python validate.py --compare` passes and the existing six-task scores remain plausible against the paper reference.
+
+### [2026-06-05 05:58] - core_claim_plus
+- Rechecked job artifacts and confirmed no ACT2 ablation job artifact was produced after repeated submit attempts.
+- Completed a final packaging audit: source syntax, shell entrypoints, standalone evaluation, and `python validate.py --compare` all pass.
+- Closing at `core_claim_plus`; the core COMPACT reproduction is packaged and validated.
+
+### [2026-06-05 06:05] - core_claim_plus
+- Continued audit after milestone reset and rechecked method, evaluation, scripts, job logs, and scoring artifacts.
+- Confirmed the implementation is the paper's COMPACT algorithm and the six-task results come from completed prediction artifacts.
+- Fixed `scripts/method.sh` so ACT2 remains optional instead of running by default in the validated reproduction path.
+- Fixed evaluator missing-input behavior so absent prediction files cannot silently overwrite `scoring/scores.json` with empty results.
+
+### [2026-06-05 06:06] - core_claim_plus
+- Fixed the default evaluator to include all metrics declared in `scoring/reference.json`.
+- Regenerated `scoring/scores.json` from completed dense and COMPACT prediction artifacts.
+- Re-ran `scripts/evaluate.sh`, source syntax checks, and `python validate.py --compare`; all checks pass.
+
+### [2026-06-05 06:20] - core_claim_plus
+- Completed final verification for gym readiness.
+- Removed a method-workflow detail from the method-agnostic experiment description.
+- Made default evaluation metadata loading more reusable for future method outputs.
+- Verified download URLs, standalone scoring, train/test scoring structure, and milestone/action alignment.
+
+### [2026-06-05 06:31] - core_claim_plus
+- Added a Table 4 retokenization evaluator that scores the pruned tokenizer artifact against the dense tokenizer without importing method code.
+- Updated the scoring reference and targets to include the vocabulary-pruning side-effect claim.
+- Submitting a CPU test job to compute the new secondary metric before claiming `secondary_claims`.
+
+</details>
+
 
 ---
 
