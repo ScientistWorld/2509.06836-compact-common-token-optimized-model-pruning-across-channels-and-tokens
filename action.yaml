@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Rerun the COMPACT smoke test after removing stale script tails and preserving Qwen2.5-0.5B tied embeddings so the pruned checkpoint can be validated against the intended 35% target."
+milestone: core_claim
+notes: "Run a larger COMPACT verification using the paper's 256 C4 calibration samples and 128 examples per downstream task to reduce noise while keeping the same 35% Qwen2.5-0.5B target."

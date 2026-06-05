@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -24,6 +24,11 @@
 - The first compute job executed the COMPACT implementation end to end: dense scoring, common-token ACT2 collection, FFN/vocabulary pruning, pruned-model scoring, and score generation.
 - The job failed after scoring because stale shell-template commands tried to run a nonexistent `method/train.py`; those tails have been removed from all entry-point scripts.
 - The run exposed that Qwen2.5-0.5B tied embeddings were accidentally untied during vocabulary pruning, reducing the measured pruning ratio. The pruning code now preserves tied embeddings before the next verification run.
+
+### [2026-06-05 05:00] - core_claim
+- The corrected compute job completed with exit code 0.
+- COMPACT pruned Qwen2.5-0.5B to 311.45M parameters with 36.96% pruning, vocab size 49,536, and FFN intermediate size 3,456, matching the paper's 35% target constraints.
+- On the reduced four-task evaluation slice, dense Qwen2.5-0.5B scored 43.75 average and COMPACT scored 32.29 average, for 73.81% retention versus the paper's 70.4% reported retention.
 
 ## Stop Justification
 - Not stopped.

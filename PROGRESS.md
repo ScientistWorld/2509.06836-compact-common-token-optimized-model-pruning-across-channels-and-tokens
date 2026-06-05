@@ -7,18 +7,19 @@
 - Data/model downloads are staged under `data/downloads/`: Qwen2.5-0.5B, C4 calibration text, and HellaSwag/ARC-Easy/WinoGrande/MMLU shards.
 - `scripts/reproduce.sh` runs the dense baseline scorer, COMPACT method, and evaluator. The first compute job confirmed that the paper's algorithm executes end to end on the reduced setting.
 - Entry-point scripts no longer contain the stale template commands that caused the first job to exit after producing scores.
+- The corrected COMPACT run completed successfully and satisfies both sides of the core claim: downstream retention under the target parameter, vocabulary, and FFN-width constraints.
 
 ## Results
 
-- First smoke job, before the tied-embedding fix, produced provisional reduced-suite scores: dense average 43.75, COMPACT average 32.29, retention 73.81%, 355.83M parameters, 27.97% pruning.
-- Those COMPACT numbers are not final because Qwen2.5-0.5B uses tied input/output embeddings and the first implementation accidentally untied them during vocabulary pruning. The pruning code now preserves tied embeddings, which should bring the parameter count close to the paper's 311M target.
+- Corrected smoke job on 24 examples per task and 32 calibration samples: dense average 43.75, COMPACT average 32.29, retention 73.81%, 311.45M parameters, 36.96% pruning, vocab size 49,536, intermediate size 3,456.
 - Paper reference target for Qwen2.5-0.5B at the 35% setting: downstream average 35.3, retention 70.4%, 311M parameters, 37.04% pruning, vocab size 49,536, intermediate size 3,456.
+- `python validate.py --compare` passes with the corrected `scoring/scores.json`.
 
 ## Remaining
 
-- Rerun the smoke job after the tied-embedding fix and verify that the exported COMPACT checkpoint reaches the intended pruning ratio.
-- If the corrected method run succeeds, compare pruned-model quality and compression against the dense baseline and paper reference and decide whether to expand calibration/evaluation scale.
-- Iterate if tokenizer pruning or model export needs compatibility fixes.
+- A larger verification job is queued with the paper's 256 calibration samples and 128 evaluation examples per task.
+- If the larger run remains consistent, the core benchmark will have a less noisy default score.
+- Further expansion would add more of the paper's seven downstream tasks or additional target compression ratios.
 
 ## Issues
 
@@ -27,6 +28,7 @@
 - First submission failed during the container portability check because the base image used GHCR. Fixed by switching to the Docker Hub `astral/uv:python3.11-bookworm-slim` image.
 - The first compute job exited with code 2 after successful scoring because old script-template tails invoked `python /home/user/method/train.py`. Removed those tails.
 - The first COMPACT export untied Qwen2.5-0.5B's input/output embeddings and therefore underreported pruning. Fixed by detecting `tie_word_embeddings` and retying weights after vocabulary pruning.
+- The corrected job stderr contains only scheduler retry notices and Transformers cache deprecation warnings; the job itself completed with exit code 0.
 
 ## Deviations from Paper
 
@@ -47,5 +49,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
-- Evaluation scale: the first job uses a small subset of four downstream multiple-choice tasks instead of the paper's full seven-task LM Evaluation Harness suite. This preserves the evaluation style while keeping the first run inside a smoke-test budget.
-- Calibration scale: the first job uses 32 C4 samples by default rather than the paper's 256 samples. The paper reports that small calibration sets are still effective, and this setting is used only for the initial end-to-end reproduction run.
+- Evaluation scale: the current benchmark uses four downstream multiple-choice tasks instead of the paper's full seven-task LM Evaluation Harness suite. This preserves the evaluation style while keeping the environment lightweight.
+- Calibration scale: the smoke run used 32 C4 samples; the next default job uses the paper's 256 calibration samples.
