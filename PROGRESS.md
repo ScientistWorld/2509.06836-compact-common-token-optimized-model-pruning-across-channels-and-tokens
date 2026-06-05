@@ -22,6 +22,7 @@
 
 - No public code release was found in a quick search, so the implementation is from the paper algorithm.
 - Full model execution cannot be tested on the login node because the ML stack is not installed locally and heavy model work belongs on compute nodes.
+- First submission failed during the container portability check because the base image used GHCR. Fixed by switching to the Docker Hub `astral/uv:python3.11-bookworm-slim` image.
 
 ## Deviations from Paper
 

@@ -17,7 +17,7 @@
 # Putting pip install in %post is the #1 cause of build failures.
 
 Bootstrap: docker
-From: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
+From: astral/uv:python3.11-bookworm-slim
 
 %files
     # Data that the agent can see (training data + test features only)
