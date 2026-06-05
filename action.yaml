@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
 action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Audited public fetches, made shell entrypoints repo-relative, and fixed data/downloads .gitkeep tracking."
+notes: "Finalized COMPACT reproduction at core_claim_plus. Default scores now include all reference metrics, and scripts/evaluate.sh plus python validate.py --compare pass."
