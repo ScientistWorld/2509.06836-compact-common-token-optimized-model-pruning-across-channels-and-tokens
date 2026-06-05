@@ -22,5 +22,11 @@
 - Completed a final packaging audit: source syntax, shell entrypoints, standalone evaluation, and `python validate.py --compare` all pass.
 - Closing at `core_claim_plus`; the core COMPACT reproduction is packaged and validated.
 
+### [2026-06-05 06:05] - core_claim_plus
+- Continued audit after milestone reset and rechecked method, evaluation, scripts, job logs, and scoring artifacts.
+- Confirmed the implementation is the paper's COMPACT algorithm and the six-task results come from completed prediction artifacts.
+- Fixed `scripts/method.sh` so ACT2 remains optional instead of running by default in the validated reproduction path.
+- Fixed evaluator missing-input behavior so absent prediction files cannot silently overwrite `scoring/scores.json` with empty results.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`. Further expansion would require an additional successful compute submission for ACT2/GSM8K/extra ratios, but the required core reproduction and reusable environment are complete.

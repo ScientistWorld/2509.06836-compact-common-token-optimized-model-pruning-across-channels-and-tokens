@@ -19,7 +19,9 @@ python -m method.predict_mc \
   --output tmp/predictions/compact.jsonl \
   --max-examples "${EVAL_MAX_EXAMPLES:-32}"
 
-if [ "${RUN_ACT2_ABLATION:-1}" = "1" ]; then
+# Optional ablation for secondary-claim work. The default reproduction path
+# stays limited to the validated dense-vs-COMPACT core benchmark.
+if [ "${RUN_ACT2_ABLATION:-0}" = "1" ]; then
   if [ "${FORCE_REPRUNE:-0}" = "1" ] || [ ! -e checkpoints/qwen2.5-0.5b-act2-35/compact_meta.json ]; then
     python -m method.compact_prune \
       --model-dir data/downloads/models/Qwen2.5-0.5B \

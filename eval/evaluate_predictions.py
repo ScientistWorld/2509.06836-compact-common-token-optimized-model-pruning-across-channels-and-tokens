@@ -60,14 +60,32 @@ def _load_meta(method: str) -> dict:
     return {}
 
 
+def _row_meta(rows: list[dict]) -> dict:
+    """Allow future methods to report constraint metadata in prediction rows."""
+    if not rows:
+        return {}
+    first = rows[0]
+    return {
+        "param_count_M": first.get("param_count_M", first.get("param_count_m", 0.0)),
+        "pruning_ratio": first.get("pruning_ratio", first.get("pruning_ratio_pct", 0.0)),
+        "target_vocab_size": first.get("target_vocab_size", first.get("vocab_size", 0.0)),
+        "target_intermediate_size": first.get("target_intermediate_size", first.get("intermediate_size", 0.0)),
+    }
+
+
 def evaluate(prediction_files: list[Path], output: Path) -> dict:
-    scored_methods = {"dense_qwen25_05b", "compact_qwen25_05b_35pct", "act2_qwen25_05b_35pct"}
+    ignored_methods = {"random"}
     grouped: dict[str, list[dict]] = defaultdict(list)
     for path in prediction_files:
-        for row in _read_jsonl(path):
-            if row["method"] not in scored_methods:
+        rows = _read_jsonl(path)
+        if not rows and any(ch in str(path) for ch in "*?[]"):
+            raise FileNotFoundError(f"No prediction files matched: {path}")
+        for row in rows:
+            if row["method"] in ignored_methods:
                 continue
             grouped[row["method"]].append(row)
+    if not grouped:
+        raise ValueError("No prediction rows found; run scripts/baseline.sh and scripts/method.sh before evaluation.")
 
     results = {}
     for method, rows in grouped.items():
@@ -79,7 +97,7 @@ def evaluate(prediction_files: list[Path], output: Path) -> dict:
             correct = sum(int(r["prediction"] == r["answer"]) for r in task_rows)
             task_acc[f"{task}_accuracy"] = 100.0 * correct / max(len(task_rows), 1)
         avg = sum(task_acc.values()) / max(len(task_acc), 1)
-        meta = _load_meta(method)
+        meta = _load_meta(method) or _row_meta(rows)
         results[method] = {
             "downstream_avg": avg,
             "downstream_retention_pct": 0.0,

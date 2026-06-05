@@ -6,6 +6,8 @@
 - The environment now contains a direct COMPACT implementation for Qwen2.5-0.5B: tail vocabulary removal, common-token weighted squared FFN activation scoring, per-layer FFN intermediate channel pruning, and standard Hugging Face model export.
 - The method implementation now also exposes an `act2` activation-importance mode for the same vocabulary and FFN-size target, enabling a direct ablation against COMPACT's common-token weighting.
 - The continuation audit verified the existing implementation, evaluation separation, scoring files, scripts, and environment setup. No surrogate method or hardcoded score path was found.
+- A second continuation audit kept ACT2 as an explicit optional ablation (`RUN_ACT2_ABLATION=1`) but removed it from the default `scripts/reproduce.sh` path so the reusable reproduction matches the validated core benchmark.
+- The evaluator now fails closed when prediction files are missing and scores any non-random method names present in prediction artifacts, which prevents accidental empty-score overwrites and improves future-agent reuse.
 - Data/model downloads are staged under `data/downloads/`: Qwen2.5-0.5B, C4 calibration text, and HellaSwag/ARC-Challenge/ARC-Easy/PIQA/WinoGrande/MMLU resources.
 - `scripts/reproduce.sh` runs the dense baseline scorer, COMPACT method, and evaluator. The first compute job confirmed that the paper's algorithm executes end to end on the reduced setting.
 - Entry-point scripts no longer contain the stale template commands that caused the first job to exit after producing scores.
@@ -39,7 +41,8 @@
 - The larger verification job completed with exit code 0; stderr contains only Transformers cache deprecation warnings.
 - The expanded six-task job completed with exit code 0; stderr contains only Transformers cache deprecation warnings.
 - The root `README.md`, `manifest.json`, and `protocol.md` currently appear as system-owned character devices, so broad `git diff`/`git add .` commands fail. Targeted git commands on reproduction files still work; these unrelated root artifacts were left untouched.
-- No ACT2 ablation job artifact was produced after repeated `action: submit` attempts, so `secondary_claims` is not claimed. The ACT2 code path remains in place for future runs, but `scoring/scores.json` intentionally reports only completed dense and COMPACT results.
+- No ACT2 ablation job artifact was produced after repeated `action: submit` attempts, so `secondary_claims` is not claimed. The ACT2 code path remains available for future runs via `RUN_ACT2_ABLATION=1`, but `scoring/scores.json` intentionally reports only completed dense and COMPACT results.
+- A missing-prediction smoke check exits with an error before writing scores, while the normal `scripts/evaluate.sh && python validate.py --compare` path still passes.
 
 ## Deviations from Paper
 
