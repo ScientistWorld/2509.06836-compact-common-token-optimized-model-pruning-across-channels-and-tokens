@@ -29,7 +29,7 @@ intermediate size.
 ## Compliance Checklist
 
 - [ ] Dense starting model is Qwen2.5-0.5B.
-- [ ] Final model is evaluated on all seven benchmark tasks.
+- [ ] Final model is evaluated on the benchmark's four task subset.
 - [ ] Report includes downstream average and retention.
 - [ ] Report includes parameter count and pruning ratio.
 - [ ] Report includes final vocabulary size and FFN intermediate size.

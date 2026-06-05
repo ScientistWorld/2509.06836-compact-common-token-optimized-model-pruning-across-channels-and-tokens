@@ -26,8 +26,31 @@ def _load_meta(method: str) -> dict:
     if method == "dense_qwen25_05b":
         path = Path("data/downloads/models/Qwen2.5-0.5B/config.json")
         if path.exists():
-            # Qwen2.5-0.5B has 494M reported parameters in the paper.
-            return {"param_count_M": 494.0, "pruning_ratio": 0.0, "target_vocab_size": 151936, "target_intermediate_size": 4864}
+            config = json.loads(path.read_text())
+            vocab_size = int(config.get("vocab_size", 151936))
+            hidden_size = int(config.get("hidden_size", 896))
+            intermediate_size = int(config.get("intermediate_size", 4864))
+            num_layers = int(config.get("num_hidden_layers", 24))
+            num_heads = int(config.get("num_attention_heads", 14))
+            num_kv_heads = int(config.get("num_key_value_heads", num_heads))
+            head_dim = int(config.get("head_dim", hidden_size // num_heads))
+            tied = bool(config.get("tie_word_embeddings", True))
+
+            vocab_params = vocab_size * hidden_size * (1 if tied else 2)
+            attn_params = num_layers * (
+                hidden_size * (num_heads * head_dim)
+                + 2 * hidden_size * (num_kv_heads * head_dim)
+                + (num_heads * head_dim) * hidden_size
+            )
+            ffn_params = num_layers * 3 * hidden_size * intermediate_size
+            norm_params = num_layers * 2 * hidden_size + hidden_size
+            param_count_m = (vocab_params + attn_params + ffn_params + norm_params) / 1e6
+            return {
+                "param_count_M": param_count_m,
+                "pruning_ratio": 0.0,
+                "target_vocab_size": vocab_size,
+                "target_intermediate_size": intermediate_size,
+            }
     return {}
 
 

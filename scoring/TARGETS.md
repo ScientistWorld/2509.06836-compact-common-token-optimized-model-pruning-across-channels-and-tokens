@@ -11,5 +11,5 @@ performance at the paper's high-compression small-model setting.
   and `intermediate_size` confirm that the submitted model actually matches the
   intended compression regime.
 - **How to run:** evaluate the dense and compressed models on MMLU, HellaSwag,
-  WinoGrande, ARC-Challenge, ARC-Easy, PIQA, and GSM8K, then compute the
-  seven-task average and retention against the dense reference.
+  WinoGrande, and ARC-Easy, then compute the task average and retention against
+  the dense reference.

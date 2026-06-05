@@ -13,7 +13,7 @@
         "dense_qwen25_05b": {
           "downstream_avg": 47.265625,
           "downstream_retention_pct": 100.0,
-          "param_count_m": 494.0,
+          "param_count_m": 494.00512,
           "pruning_ratio_pct": 0.0,
           "vocab_size": 151936.0,
           "intermediate_size": 4864.0

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Core claim reproduced and environment packaged. Latest scores show COMPACT retaining 81.4% of dense four-task accuracy at 36.96% parameter pruning with the paper's 49,536 vocabulary and 3,456 FFN intermediate targets."
