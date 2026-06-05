@@ -3,15 +3,15 @@
     "qwen25_05b_35pct": {
       "results": {
         "compact_qwen25_05b_35pct": {
-          "downstream_avg": 38.4765625,
-          "downstream_retention_pct": 81.40495867768595,
+          "downstream_avg": 41.536458333333336,
+          "downstream_retention_pct": 83.94736842105264,
           "param_count_m": 311.449472,
           "pruning_ratio_pct": 36.9577298969772,
           "vocab_size": 49536.0,
           "intermediate_size": 3456.0
         },
         "dense_qwen25_05b": {
-          "downstream_avg": 47.265625,
+          "downstream_avg": 49.479166666666664,
           "downstream_retention_pct": 100.0,
           "param_count_m": 494.00512,
           "pruning_ratio_pct": 0.0,
