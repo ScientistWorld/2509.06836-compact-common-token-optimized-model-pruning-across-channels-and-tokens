@@ -16,7 +16,7 @@
 
 set -e
 
-uv pip install --system --index-url https://download.pytorch.org/whl/cu121 torch
+uv pip install --system --extra-index-url https://download.pytorch.org/whl/cu121 torch==2.5.1
 uv pip install --system \
   transformers==4.46.3 \
   accelerate==1.1.1 \
