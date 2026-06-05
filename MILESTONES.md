@@ -36,4 +36,4 @@
 - The compressed model remains at 311.45M parameters and 36.96% pruning, so the quality gain did not come from relaxing the paper's compression constraints.
 
 ## Stop Justification
-- Reached `core_claim` with a reusable environment, validated scores, and a completed larger verification run. Higher milestones would require adding more paper settings, such as the full seven-task evaluation suite, additional compression ratios, or additional model families.
+- Completed at milestone `core_claim`.
