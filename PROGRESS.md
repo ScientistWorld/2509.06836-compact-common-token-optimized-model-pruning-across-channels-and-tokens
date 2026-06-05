@@ -5,17 +5,19 @@
 - Paper analysis is complete for the core claim.
 - The environment now contains a direct COMPACT implementation for Qwen2.5-0.5B: tail vocabulary removal, common-token weighted squared FFN activation scoring, per-layer FFN intermediate channel pruning, and standard Hugging Face model export.
 - Data/model downloads are staged under `data/downloads/`: Qwen2.5-0.5B, C4 calibration text, and HellaSwag/ARC-Easy/WinoGrande/MMLU shards.
-- `scripts/reproduce.sh` runs the dense baseline scorer, COMPACT method, and evaluator. The actual model execution is reserved for the compute job.
+- `scripts/reproduce.sh` runs the dense baseline scorer, COMPACT method, and evaluator. The first compute job confirmed that the paper's algorithm executes end to end on the reduced setting.
+- Entry-point scripts no longer contain the stale template commands that caused the first job to exit after producing scores.
 
 ## Results
 
-- No reproduced scores yet. The first job will write `scoring/scores.json`.
+- First smoke job, before the tied-embedding fix, produced provisional reduced-suite scores: dense average 43.75, COMPACT average 32.29, retention 73.81%, 355.83M parameters, 27.97% pruning.
+- Those COMPACT numbers are not final because Qwen2.5-0.5B uses tied input/output embeddings and the first implementation accidentally untied them during vocabulary pruning. The pruning code now preserves tied embeddings, which should bring the parameter count close to the paper's 311M target.
 - Paper reference target for Qwen2.5-0.5B at the 35% setting: downstream average 35.3, retention 70.4%, 311M parameters, 37.04% pruning, vocab size 49,536, intermediate size 3,456.
 
 ## Remaining
 
-- Run the first compute job and inspect whether COMPACT executes end to end.
-- If the method runs, compare pruned-model quality and compression against the dense baseline and paper reference.
+- Rerun the smoke job after the tied-embedding fix and verify that the exported COMPACT checkpoint reaches the intended pruning ratio.
+- If the corrected method run succeeds, compare pruned-model quality and compression against the dense baseline and paper reference and decide whether to expand calibration/evaluation scale.
 - Iterate if tokenizer pruning or model export needs compatibility fixes.
 
 ## Issues
@@ -23,6 +25,8 @@
 - No public code release was found in a quick search, so the implementation is from the paper algorithm.
 - Full model execution cannot be tested on the login node because the ML stack is not installed locally and heavy model work belongs on compute nodes.
 - First submission failed during the container portability check because the base image used GHCR. Fixed by switching to the Docker Hub `astral/uv:python3.11-bookworm-slim` image.
+- The first compute job exited with code 2 after successful scoring because old script-template tails invoked `python /home/user/method/train.py`. Removed those tails.
+- The first COMPACT export untied Qwen2.5-0.5B's input/output embeddings and therefore underreported pruning. Fixed by detecting `tie_word_embeddings` and retying weights after vocabulary pruning.
 
 ## Deviations from Paper
 

@@ -125,10 +125,15 @@ def prune_compact(model_dir: Path, output_dir: Path, target_vocab_size: int, tar
             layer.mlp.down_proj = _replace_linear(layer.mlp.down_proj, in_idx=keep)
         keep_vocab = torch.arange(target_vocab_size, device=device)
         embed_weight = model.model.embed_tokens.weight.data.index_select(0, keep_vocab).clone()
-        lm_head = _replace_linear(model.lm_head, out_idx=keep_vocab)
+        has_tied_embeddings = bool(getattr(model.config, "tie_word_embeddings", False))
+        lm_head = None if has_tied_embeddings else _replace_linear(model.lm_head, out_idx=keep_vocab)
         model.model.embed_tokens = nn.Embedding(target_vocab_size, model.config.hidden_size, device=device, dtype=dtype)
         model.model.embed_tokens.weight.data.copy_(embed_weight)
-        model.lm_head = lm_head
+        if has_tied_embeddings:
+            model.lm_head = nn.Linear(model.config.hidden_size, target_vocab_size, bias=False, device=device, dtype=dtype)
+            model.tie_weights()
+        else:
+            model.lm_head = lm_head
 
     model.config.vocab_size = target_vocab_size
     model.config.intermediate_size = target_intermediate_size

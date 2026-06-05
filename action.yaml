@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Smoke-test COMPACT end to end on Qwen2.5-0.5B: dense scoring, common-token ACT2 pruning, pruned scoring, and evaluation on a small benchmark subset."
+milestone: method_runs
+notes: "Rerun the COMPACT smoke test after removing stale script tails and preserving Qwen2.5-0.5B tied embeddings so the pruned checkpoint can be validated against the intended 35% target."
