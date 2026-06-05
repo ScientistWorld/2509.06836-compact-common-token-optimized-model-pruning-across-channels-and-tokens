@@ -17,5 +17,10 @@
 - Verified that COMPACT is implemented as the paper's rare-token vocabulary pruning plus common-token-weighted FFN channel pruning.
 - Confirmed `python validate.py --compare` passes and the existing six-task scores remain plausible against the paper reference.
 
-## Current Status
-- `core_claim_plus` is achieved. Work is continuing on an ACT2 ablation that may support `secondary_claims` after the submitted job completes.
+### [2026-06-05 05:58] - core_claim_plus
+- Rechecked job artifacts and confirmed no ACT2 ablation job artifact was produced after repeated submit attempts.
+- Completed a final packaging audit: source syntax, shell entrypoints, standalone evaluation, and `python validate.py --compare` all pass.
+- Closing at `core_claim_plus`; the core COMPACT reproduction is packaged and validated.
+
+## Stop Justification
+- Completed at milestone `core_claim_plus`. Further expansion would require an additional successful compute submission for ACT2/GSM8K/extra ratios, but the required core reproduction and reusable environment are complete.

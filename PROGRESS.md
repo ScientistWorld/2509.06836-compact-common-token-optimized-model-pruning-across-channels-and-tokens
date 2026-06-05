@@ -26,8 +26,7 @@
 ## Remaining
 
 - Core claim plus expanded multiple-choice coverage is complete.
-- The next submitted job will score the ACT2 ablation at the same Qwen2.5-0.5B compression target. If COMPACT outperforms it under the same structural constraints, this will support the paper's common-token weighting ablation and may justify `secondary_claims`.
-- Further expansion would add GSM8K generation, additional target compression ratios, or additional model families.
+- Further expansion would add the ACT2 ablation, GSM8K generation, additional target compression ratios, or additional model families.
 
 ## Issues
 
@@ -40,6 +39,7 @@
 - The larger verification job completed with exit code 0; stderr contains only Transformers cache deprecation warnings.
 - The expanded six-task job completed with exit code 0; stderr contains only Transformers cache deprecation warnings.
 - The root `README.md`, `manifest.json`, and `protocol.md` currently appear as system-owned character devices, so broad `git diff`/`git add .` commands fail. Targeted git commands on reproduction files still work; these unrelated root artifacts were left untouched.
+- No ACT2 ablation job artifact was produced after repeated `action: submit` attempts, so `secondary_claims` is not claimed. The ACT2 code path remains in place for future runs, but `scoring/scores.json` intentionally reports only completed dense and COMPACT results.
 
 ## Deviations from Paper
 

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "No ACT2 job artifact exists yet. Submit scripts/run.sh to run the pending ACT2 ablation at the same Qwen2.5-0.5B 35% compression target and rescore dense, COMPACT, and ACT2 outputs."
+notes: "Completed validated COMPACT reproduction at core_claim_plus. Six-task Qwen2.5-0.5B 35% compression benchmark passes validation with benefit and constraint metrics."
