@@ -281,6 +281,40 @@ comparisons against uncompressed or differently compressed models misleading.
 
 </details>
 
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 05:24] - core_claim_plus
+- Verified the existing COMPACT reproduction with `python validate.py --compare`.
+- Confirmed the expanded six-task Qwen2.5-0.5B 35% compression run supports the core claim beyond the minimum setting.
+
+### [2026-06-05 05:31] - core_claim_plus
+- Added an ACT2 importance-mode ablation path for the same vocabulary and FFN-width target.
+- Submitting a GPU job to compute the ablation before considering secondary-claim progress.
+
+### [2026-06-05 05:43] - core_claim_plus
+- Audited the current workspace after milestone reset.
+- Verified that COMPACT is implemented as the paper's rare-token vocabulary pruning plus common-token-weighted FFN channel pruning.
+- Confirmed `python validate.py --compare` passes and the existing six-task scores remain plausible against the paper reference.
+
+### [2026-06-05 05:58] - core_claim_plus
+- Rechecked job artifacts and confirmed no ACT2 ablation job artifact was produced after repeated submit attempts.
+- Completed a final packaging audit: source syntax, shell entrypoints, standalone evaluation, and `python validate.py --compare` all pass.
+- Closing at `core_claim_plus`; the core COMPACT reproduction is packaged and validated.
+
+### [2026-06-05 06:05] - core_claim_plus
+- Continued audit after milestone reset and rechecked method, evaluation, scripts, job logs, and scoring artifacts.
+- Confirmed the implementation is the paper's COMPACT algorithm and the six-task results come from completed prediction artifacts.
+- Fixed `scripts/method.sh` so ACT2 remains optional instead of running by default in the validated reproduction path.
+- Fixed evaluator missing-input behavior so absent prediction files cannot silently overwrite `scoring/scores.json` with empty results.
+
+</details>
+
 
 ---
 
