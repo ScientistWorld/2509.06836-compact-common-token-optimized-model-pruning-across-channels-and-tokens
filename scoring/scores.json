@@ -5,8 +5,8 @@
         "compact_qwen25_05b_35pct": {
           "downstream_avg": 32.29166666666667,
           "downstream_retention_pct": 73.80952380952381,
-          "param_count_m": 355.833728,
-          "pruning_ratio_pct": 27.973658621769804,
+          "param_count_m": 311.449472,
+          "pruning_ratio_pct": 36.9577298969772,
           "vocab_size": 49536.0,
           "intermediate_size": 3456.0
         },
