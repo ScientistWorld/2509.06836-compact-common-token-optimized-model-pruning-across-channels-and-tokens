@@ -9,7 +9,7 @@ from pathlib import Path
 
 EXPERIMENT = "qwen25_05b_35pct"
 SLICE = "train"
-SPLIT_VERSION = "mc_prediction_hash_v1"
+SPLIT_VERSION = "mc_prediction_hash_v2_public_train"
 SPLIT_SALT = "qwen25_05b_35pct_visible_train_v1"
 IGNORED_METHODS = {"random"}
 
@@ -29,7 +29,7 @@ def _read_jsonl(path: Path) -> list[dict]:
 def _is_train_row(row: dict) -> bool:
     key = f"{SPLIT_SALT}\0{row.get('task', '')}\0{row.get('id', '')}"
     digest = hashlib.sha256(key.encode("utf-8")).digest()
-    return int.from_bytes(digest[:8], "big") % 2 == 0
+    return int.from_bytes(digest[:8], "big") % 100 < 50
 
 
 def _load_json(path: Path) -> dict:
@@ -137,14 +137,27 @@ def _score_methods(grouped: dict[str, list[dict]], sources: dict[str, Path]) -> 
             by_task[row["task"]].append(row)
 
         task_acc = {}
+        balanced_task_acc = {}
         for task, task_rows in sorted(by_task.items()):
             correct = sum(int(r["prediction"] == r["answer"]) for r in task_rows)
             task_acc[f"{task}_accuracy"] = 100.0 * correct / max(len(task_rows), 1)
+            by_answer: dict[int, list[dict]] = defaultdict(list)
+            for row in task_rows:
+                by_answer[int(row["answer"])].append(row)
+            per_answer = []
+            for answer_rows in by_answer.values():
+                answer_correct = sum(int(r["prediction"] == r["answer"]) for r in answer_rows)
+                per_answer.append(100.0 * answer_correct / max(len(answer_rows), 1))
+            balanced_task_acc[task] = sum(per_answer) / max(len(per_answer), 1)
         avg = sum(task_acc.values()) / max(len(task_acc), 1)
+        task_floor = min(task_acc.values()) if task_acc else 0.0
+        answer_balanced_avg = sum(balanced_task_acc.values()) / max(len(balanced_task_acc), 1)
 
         meta = _meta_for_method(method, rows, sources)
         results[method] = {
             "downstream_avg": avg,
+            "worst_task_accuracy": task_floor,
+            "answer_balanced_accuracy": answer_balanced_avg,
             "downstream_retention_pct": 0.0,
             "param_count_m": float(meta.get("param_count_M", 0.0) or 0.0),
             "pruning_ratio_pct": float(meta.get("pruning_ratio", 0.0) or 0.0),

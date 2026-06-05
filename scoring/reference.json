@@ -7,27 +7,43 @@
       "metrics": {
         "downstream_avg": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean multiple-choice accuracy across the six downstream tasks."
+        },
+        "worst_task_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Lowest per-task accuracy, discouraging methods that improve the average by sacrificing a task."
+        },
+        "answer_balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Per-task accuracy averaged over answer labels before averaging tasks, catching answer-prior shortcuts."
         },
         "downstream_retention_pct": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Compressed-model downstream average as a percentage of the dense model scored on the same slice."
         },
         "param_count_m": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Model parameter count in millions, preserving the compression constraint."
         },
         "pruning_ratio_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Fraction of dense-model parameters removed, rewarding genuine compression."
         },
         "vocab_size": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Retained tokenizer vocabulary size, preserving the token-pruning constraint."
         },
         "intermediate_size": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Retained feed-forward hidden width, preserving the FFN pruning constraint."
         }
       },
       "results": {
