@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /home/user
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
 
 export EVAL_MAX_EXAMPLES="${EVAL_MAX_EXAMPLES:-128}"
 export CALIBRATION_SAMPLES="${CALIBRATION_SAMPLES:-256}"

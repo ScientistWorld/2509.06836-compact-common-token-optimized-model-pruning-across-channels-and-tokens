@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hash split over saved multiple-choice predictions; 16 train metric values and 16 test metric values. Compact downstream_avg is stable (41.25 train vs 41.77 test); dense baseline drops moderately (54.87 train vs 45.47 test), making retention noisier but not saturated or byte-identical. No nulls; method sets match."
+notes: "Audited public fetches, made shell entrypoints repo-relative, and fixed data/downloads .gitkeep tracking."

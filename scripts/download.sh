@@ -4,7 +4,9 @@ set -euo pipefail
 # Estimated download size: ~1.2 GB for Qwen2.5-0.5B plus ~505 MB of benchmark
 # and calibration shards. Disk usage after extraction is ~2.1 GB.
 
-cd /home/user
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
 MODEL_DIR="data/downloads/models/Qwen2.5-0.5B"
 BENCH_DIR="data/downloads/benchmarks"
 CALIB_DIR="data/downloads/calibration"

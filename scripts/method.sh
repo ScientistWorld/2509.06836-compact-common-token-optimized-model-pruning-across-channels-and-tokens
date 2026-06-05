@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /home/user
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
 
 if [ "${FORCE_REPRUNE:-0}" = "1" ] || [ ! -e checkpoints/qwen2.5-0.5b-compact-35/compact_meta.json ]; then
   python -m method.compact_prune \
