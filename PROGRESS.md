@@ -13,6 +13,7 @@
 - Entry-point scripts no longer contain the stale template commands that caused the first job to exit after producing scores.
 - The corrected COMPACT run completed successfully and satisfies both sides of the core claim: downstream retention under the target parameter, vocabulary, and FFN-width constraints.
 - The audit continuation expanded the benchmark from four to six paper multiple-choice tasks by adding ARC-Challenge and PIQA. The expanded compute job completed with exit code 0.
+- The default evaluator now writes every metric declared in `scoring/reference.json`, including worst-task and answer-balanced accuracy, so `scoring/scores.json` fully matches the reusable scoring contract.
 
 ## Results
 
@@ -24,6 +25,7 @@
   - COMPACT: ARC-Challenge 25.78, ARC-Easy 39.06, HellaSwag 33.59, MMLU 25.00, PIQA 69.53, WinoGrande 56.25.
 - Paper reference target for Qwen2.5-0.5B at the 35% setting on the same six multiple-choice tasks: downstream average 41.12, retention 78.0%, 311M parameters, 37.04% pruning, vocab size 49,536, intermediate size 3,456.
 - `python validate.py --compare` passes with the corrected `scoring/scores.json`.
+- Final default scores include downstream average, worst-task accuracy, answer-balanced accuracy, retention, parameter count, pruning ratio, retained vocabulary size, and retained FFN intermediate size for both dense and COMPACT prediction artifacts.
 
 ## Remaining
 
@@ -43,6 +45,7 @@
 - The root `README.md`, `manifest.json`, and `protocol.md` currently appear as system-owned character devices, so broad `git diff`/`git add .` commands fail. Targeted git commands on reproduction files still work; these unrelated root artifacts were left untouched.
 - No ACT2 ablation job artifact was produced after repeated `action: submit` attempts, so `secondary_claims` is not claimed. The ACT2 code path remains available for future runs via `RUN_ACT2_ABLATION=1`, but `scoring/scores.json` intentionally reports only completed dense and COMPACT results.
 - A missing-prediction smoke check exits with an error before writing scores, while the normal `scripts/evaluate.sh && python validate.py --compare` path still passes.
+- The default evaluator initially omitted two secondary scoring metrics that were present in `reference.json`; this was fixed and scores were regenerated from the existing prediction artifacts.
 
 ## Deviations from Paper
 

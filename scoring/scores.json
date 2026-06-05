@@ -4,6 +4,8 @@
       "results": {
         "compact_qwen25_05b_35pct": {
           "downstream_avg": 41.536458333333336,
+          "worst_task_accuracy": 25.0,
+          "answer_balanced_accuracy": 41.3487485728566,
           "downstream_retention_pct": 83.94736842105264,
           "param_count_m": 311.449472,
           "pruning_ratio_pct": 36.9577298969772,
@@ -12,6 +14,8 @@
         },
         "dense_qwen25_05b": {
           "downstream_avg": 49.479166666666664,
+          "worst_task_accuracy": 34.375,
+          "answer_balanced_accuracy": 48.89004780223917,
           "downstream_retention_pct": 100.0,
           "param_count_m": 494.00512,
           "pruning_ratio_pct": 0.0,

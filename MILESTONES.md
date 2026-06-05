@@ -28,5 +28,10 @@
 - Fixed `scripts/method.sh` so ACT2 remains optional instead of running by default in the validated reproduction path.
 - Fixed evaluator missing-input behavior so absent prediction files cannot silently overwrite `scoring/scores.json` with empty results.
 
+### [2026-06-05 06:06] - core_claim_plus
+- Fixed the default evaluator to include all metrics declared in `scoring/reference.json`.
+- Regenerated `scoring/scores.json` from completed dense and COMPACT prediction artifacts.
+- Re-ran `scripts/evaluate.sh`, source syntax checks, and `python validate.py --compare`; all checks pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
