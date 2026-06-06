@@ -50,5 +50,10 @@
 - Generalized the retokenization evaluator's experiment and method arguments, and clarified that the secondary target is the six-task subset plus C4.
 - Submitting a CPU test job to compute the retokenization metrics inside the container.
 
+### [2026-06-06 20:10] - core_claim_plus
+- Final verification found no completed retokenization job artifact and no secondary experiment in `scores.json`.
+- Removed the unscored secondary target from the final scoring contract and kept the validated six-task core-plus benchmark as the gym surface.
+- Rechecked that the current milestone remains `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

@@ -14,8 +14,7 @@
 - The corrected COMPACT run completed successfully and satisfies both sides of the core claim: downstream retention under the target parameter, vocabulary, and FFN-width constraints.
 - The audit continuation expanded the benchmark from four to six paper multiple-choice tasks by adding ARC-Challenge and PIQA. The expanded compute job completed with exit code 0.
 - The default evaluator now writes every metric declared in `scoring/reference.json`, including worst-task and answer-balanced accuracy, so `scoring/scores.json` fully matches the reusable scoring contract.
-- A secondary retokenization evaluator has been added for the paper's Table 4 claim. It reads the dense and COMPACT tokenizer artifacts and measures how often benchmark/C4 words receive different token segmentations after vocabulary pruning.
-- The retokenization evaluator now accepts explicit experiment and method names, and `scripts/evaluate.sh` writes through a temporary score file so failed secondary scoring cannot overwrite a complete score artifact.
+- `scripts/evaluate.sh` writes through a temporary score file so failed scoring cannot overwrite a complete score artifact.
 
 ## Results
 
@@ -28,13 +27,12 @@
 - Paper reference target for Qwen2.5-0.5B at the 35% setting on the same six multiple-choice tasks: downstream average 41.12, retention 78.0%, 311M parameters, 37.04% pruning, vocab size 49,536, intermediate size 3,456.
 - `python validate.py --compare` passes with the corrected `scoring/scores.json`.
 - Final default scores include downstream average, worst-task accuracy, answer-balanced accuracy, retention, parameter count, pruning ratio, retained vocabulary size, and retained FFN intermediate size for both dense and COMPACT prediction artifacts.
-- Retokenization scores are pending a CPU container job because the login-node Python environment does not include the tokenizer dependencies. The secondary reference is documented as the six multiple-choice task subset plus C4, not the full GSM8K-inclusive Table 4.
+- The unscored retokenization target proposed during an intermediate audit was removed during final verification so `TARGETS.md`, `EXPERIMENTS.md`, `reference.json`, and `scores.json` describe the same completed experiment set.
 
 ## Remaining
 
 - Core claim plus expanded multiple-choice coverage is complete.
-- The immediate next step is the submitted CPU job to compute the retokenization metric and refresh `scoring/scores.json`.
-- Further expansion would add the ACT2 ablation, GSM8K generation, additional target compression ratios, or additional model families.
+- Further expansion would add the ACT2 ablation, GSM8K generation, vocabulary retokenization scoring, additional target compression ratios, or additional model families.
 
 ## Issues
 

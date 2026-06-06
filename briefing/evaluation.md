@@ -44,3 +44,12 @@ requires a separate generative exact-match evaluator.
 Do not use perplexity as a headline comparison metric for this benchmark:
 changing vocabulary size changes the tokenization and makes perplexity
 comparisons against uncompressed or differently compressed models misleading.
+
+## Output Contract
+
+`scripts/evaluate.sh` scores JSONL prediction files under `tmp/predictions/`.
+Each row must contain `method`, `task`, `id`, `prediction`, and `answer`.
+Future methods should either include compression metadata in their rows
+(`param_count_M`, `pruning_ratio`, `target_vocab_size`,
+`target_intermediate_size`) or write a sidecar metadata file next to their
+prediction file. The evaluator ignores rows whose method is `random`.
