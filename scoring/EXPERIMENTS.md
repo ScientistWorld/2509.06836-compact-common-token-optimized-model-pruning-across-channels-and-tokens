@@ -19,4 +19,5 @@ Tests whether the compressed tokenizer still segments most benchmark and
 calibration words the same way as the dense tokenizer. This experiment is a
 guardrail for the compression claim: a model can only preserve downstream
 behavior under vocabulary pruning if ordinary inputs are mostly unaffected by
-the removed rare-token tail.
+the removed rare-token tail. The reproduced version covers the same six
+multiple-choice tasks as the core benchmark plus C4 calibration text.

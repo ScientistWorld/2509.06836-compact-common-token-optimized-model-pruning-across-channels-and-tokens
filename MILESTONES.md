@@ -44,5 +44,11 @@
 - Updated the scoring reference and targets to include the vocabulary-pruning side-effect claim.
 - Submitting a CPU test job to compute the new secondary metric before claiming `secondary_claims`.
 
+### [2026-06-06 19:55] - core_claim_plus
+- Audited the pending retokenization target and confirmed `scores.json` still needs the secondary experiment entry before any higher milestone can be claimed.
+- Made `scripts/evaluate.sh` write scores through a temporary file so a failed secondary evaluator cannot leave an incomplete score artifact.
+- Generalized the retokenization evaluator's experiment and method arguments, and clarified that the secondary target is the six-task subset plus C4.
+- Submitting a CPU test job to compute the retokenization metrics inside the container.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

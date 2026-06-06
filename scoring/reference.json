@@ -68,7 +68,7 @@
       }
     },
     "qwen25_05b_retokenization_35pct": {
-      "description": "Table 4 vocabulary-pruning side effect: percentage of words retokenized after reducing Qwen2.5-0.5B vocabulary to about 50k tokens.",
+      "description": "Vocabulary-pruning side effect on the reproduced six-task subset plus C4: percentage of words retokenized after reducing Qwen2.5-0.5B vocabulary to about 50k tokens.",
       "weight": 0.2,
       "primary_metric": "mean_retokenized_pct",
       "metrics": {

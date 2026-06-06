@@ -18,7 +18,9 @@ small-model setting.
 ## Secondary: Vocabulary Retokenization
 
 Tests the paper's claim that removing the rare tail of the vocabulary changes
-only a small fraction of benchmark and calibration words.
+only a small fraction of benchmark and calibration words. The reproduced target
+uses the six multiple-choice benchmark tasks plus C4, matching the core
+benchmark subset rather than the full Table 4 task list.
 
 - **Benefit metrics:** lower `mean_retokenized_pct` indicates that the pruned
   tokenizer preserves most word segmentations.

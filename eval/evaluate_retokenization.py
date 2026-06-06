@@ -10,9 +10,9 @@ from transformers import AutoTokenizer
 from data.tasks import load_calibration_texts, load_tasks
 
 
-EXPERIMENT = "qwen25_05b_retokenization_35pct"
-METHOD = "compact_qwen25_05b_35pct"
-TASKS = ["mmlu", "hellaswag", "winogrande", "arc_challenge", "arc_easy", "piqa"]
+DEFAULT_EXPERIMENT = "qwen25_05b_retokenization_35pct"
+DEFAULT_METHOD = "compact_qwen25_05b_35pct"
+DEFAULT_TASKS = ["mmlu", "hellaswag", "winogrande", "arc_challenge", "arc_easy", "piqa"]
 
 
 def _load_json(path: Path) -> dict:
@@ -21,9 +21,9 @@ def _load_json(path: Path) -> dict:
     return {}
 
 
-def _texts_by_source(max_examples: int, c4_samples: int) -> dict[str, list[str]]:
-    grouped: dict[str, list[str]] = {task: [] for task in TASKS}
-    for example in load_tasks(TASKS, max_examples=max_examples):
+def _texts_by_source(tasks: list[str], max_examples: int, c4_samples: int) -> dict[str, list[str]]:
+    grouped: dict[str, list[str]] = {task: [] for task in tasks}
+    for example in load_tasks(tasks, max_examples=max_examples):
         text = example.prompt
         if not text:
             text = " ".join(example.choices)
@@ -55,12 +55,15 @@ def evaluate(
     output: Path,
     max_examples: int,
     c4_samples: int,
+    tasks: list[str],
+    experiment: str,
+    method_name: str,
 ) -> dict:
     if not pruned_tokenizer_dir.exists():
         raise FileNotFoundError(f"Missing pruned tokenizer directory: {pruned_tokenizer_dir}")
     dense_tokenizer = AutoTokenizer.from_pretrained(dense_tokenizer_dir, trust_remote_code=True)
     pruned_tokenizer = AutoTokenizer.from_pretrained(pruned_tokenizer_dir, trust_remote_code=True)
-    texts = _texts_by_source(max_examples=max_examples, c4_samples=c4_samples)
+    texts = _texts_by_source(tasks=tasks, max_examples=max_examples, c4_samples=c4_samples)
 
     metrics = {}
     for source, source_texts in texts.items():
@@ -71,7 +74,7 @@ def evaluate(
     metrics["vocab_size"] = float(meta.get("target_vocab_size", len(pruned_tokenizer)))
 
     scores = _load_json(base_scores) if base_scores.exists() else {"experiments": {}}
-    scores.setdefault("experiments", {})[EXPERIMENT] = {"results": {METHOD: metrics}}
+    scores.setdefault("experiments", {})[experiment] = {"results": {method_name: metrics}}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(scores, indent=2), encoding="utf-8")
     return scores
@@ -85,6 +88,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
     parser.add_argument("--max-examples", type=int, default=128)
     parser.add_argument("--c4-samples", type=int, default=512)
+    parser.add_argument("--tasks", nargs="+", default=DEFAULT_TASKS)
+    parser.add_argument("--experiment", default=DEFAULT_EXPERIMENT)
+    parser.add_argument("--method-name", default=DEFAULT_METHOD)
     args = parser.parse_args()
     print(json.dumps(evaluate(**vars(args)), indent=2))
 
