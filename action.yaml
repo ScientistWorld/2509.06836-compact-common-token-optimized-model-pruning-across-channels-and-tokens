@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU test job to refresh scoring/scores.json with the new Table 4 retokenization secondary metric, then rerun train/test score slices."
+notes: "CPU test job to compute six-task-plus-C4 retokenization scores in the container and refresh scoring/scores.json, then rerun train/test score slices."
