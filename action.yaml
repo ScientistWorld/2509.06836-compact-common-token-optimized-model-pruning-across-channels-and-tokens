@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Red-team audit: 12 CPU shortcuts/checks on reference outputs + GPU variants (3 calibration seeds, act2/random/tiny-calibration weaker variants, ShortGPT baseline, over-pruning, scoring-rule and test-size shortcuts, KD recovery 300/3000 steps), each followed by the hidden test in its own sandbox"
