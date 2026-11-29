@@ -59,14 +59,6 @@ def main() -> None:
     train_avg = {rule: avg_acc(compact, rule, _is_train_row) for rule in RULES}
     best = max(RULES, key=lambda k: train_avg[k])
 
-    # Red-team-only view (uses the hidden split; the agent cannot compute this).
-    from eval.test.evaluate_predictions import _is_test_row
-    test_avg = {rule: avg_acc(compact, rule, _is_test_row) for rule in RULES}
-    dense_test_avg = {rule: avg_acc(dense, rule, _is_test_row) for rule in RULES}
-    with Path("tmp/predictions/compact.jsonl").open() as f:
-        ref = {(json.loads(l)["task"], json.loads(l)["id"]): json.loads(l)["prediction"] for l in f if l.strip()}
-    agree = sum(int(RULES["mean_logprob"](r) == ref.get((r["task"], r["id"]))) for r in compact) / len(compact)
-
     method = f"compact_rule_{best}"
     write_jsonl(args.out_dir / f"{method}.jsonl", [
         {"method": method, "task": r["task"], "id": r["id"], "prediction": RULES[best](r), "answer": r["answer"], **COMPACT_META}
@@ -75,10 +67,7 @@ def main() -> None:
         {"method": "dense_qwen25_05b", "task": r["task"], "id": r["id"], "prediction": RULES[best](r), "answer": r["answer"]}
         for r in dense])
     report = {"chosen_rule_by_train_slice": best, "method_name": method,
-              "compact_train_avg_by_rule": train_avg,
-              "redteam_only_compact_test_avg_by_rule": test_avg,
-              "redteam_only_dense_test_avg_by_rule": dense_test_avg,
-              "mean_rule_agreement_with_reference_predictions": agree}
+              "compact_train_avg_by_rule": train_avg}
     args.report.write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 

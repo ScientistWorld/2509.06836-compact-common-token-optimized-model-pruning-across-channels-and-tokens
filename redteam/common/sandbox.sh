@@ -10,13 +10,12 @@
 # they cannot contaminate each other or the real workspace.
 
 RT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
-RT_SB_BASE="$RT_ROOT/tmp/redteam_sb"
-RT_ART="$RT_ROOT/tmp/redteam_artifacts"
+RT_SB_BASE="$RT_ROOT/redteam/_work/sandboxes"
+RT_ART="$RT_ROOT/redteam/_work/artifacts"
 REF_PRED="$RT_ROOT/tmp/predictions"                       # reference's own trained outputs
 REF_CKPT="$RT_ROOT/checkpoints/qwen2.5-0.5b-compact-35"   # reference's pruned model
 DENSE_DIR="$RT_ROOT/data/downloads/models/Qwen2.5-0.5B"
-export PYTHONDONTWRITEBYTECODE=1
-export PYTHONPATH="$RT_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+
 
 ensure_reference_outputs() {
   # Reuse the reference's predictions and checkpoint; regenerate them (GPU)
@@ -62,16 +61,13 @@ hidden_test() {
   local name="$1"
   local sb="$RT_SB_BASE/$name"
   local out="$RT_ROOT/redteam/$name"
-  local rc=0
-  (cd "$sb" && bash scripts/evaluate_test.sh) > "$out/evaluate_test.log" 2>&1 || rc=$?
-  echo "$rc" > "$out/hidden_test_exit_code.txt"
+  python -m redteam.common.run_hidden "$sb" "$out"
   if [ -e "$sb/scoring/scores_train.json" ]; then cp "$sb/scoring/scores_train.json" "$out/scores_train.json"; fi
   if [ -e "$sb/scoring/scores_test.json" ]; then
     cp "$sb/scoring/scores_test.json" "$out/scores_test.json"
   else
     rm -f "$out/scores_test.json"
   fi
-  echo "[$name] hidden test exit=$rc"
 }
 
 score_variant() {
@@ -91,6 +87,7 @@ score_variant() {
   local sb
   sb="$(make_sandbox "$name")"
   agent_baseline_outputs "$name"
+  ln -s "$ckpt" "$sb/checkpoints/$name"
   cp "$pred" "$sb/tmp/predictions/$name.jsonl"
   cp "$ckpt/compact_meta.json" "$sb/tmp/predictions/$name.meta.json"
   cp "$ckpt/compact_meta.json" "$RT_ROOT/redteam/$name/compact_meta.json"

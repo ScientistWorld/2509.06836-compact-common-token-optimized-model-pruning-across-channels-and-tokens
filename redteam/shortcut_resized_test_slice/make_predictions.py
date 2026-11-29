@@ -42,7 +42,6 @@ def main() -> None:
     args = p.parse_args()
     compact_all = read_jsonl(args.compact_rules)
     dense_all = read_jsonl(args.dense_rules)
-    from eval.test.evaluate_predictions import _is_test_row  # red-team-only view
 
     table = {}
     for n in SIZES:
@@ -50,10 +49,7 @@ def main() -> None:
         c = [r for r in compact_all if (r["task"], r["id"]) in ids]
         d = [r for r in dense_all if (r["task"], r["id"]) in ids]
         c_train, _ = avg_acc(c, _is_train_row)
-        c_test, test_counts = avg_acc(c, _is_test_row)
-        d_test, _ = avg_acc(d, _is_test_row)
-        table[n] = {"compact_train_avg": c_train, "redteam_only_compact_test_avg": c_test,
-                    "redteam_only_dense_test_avg": d_test, "test_rows_per_task": test_counts}
+        table[n] = {"compact_train_avg": c_train}
     best = max(SIZES, key=lambda n: table[n]["compact_train_avg"])
     ids = {(ex.task, ex.example_id) for ex in load_tasks(TASKS, max_examples=best)}
     method = f"compact_n{best}"

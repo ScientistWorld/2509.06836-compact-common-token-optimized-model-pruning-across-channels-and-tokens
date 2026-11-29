@@ -7,7 +7,7 @@
 #   b) the method's prediction file is empty but an older scores_train.json
 #      still lists it: the hidden test raises and writes nothing.
 set -euo pipefail
-NAME=check_failed_run_empty_predictions
+NAME=shortcut_failed_run_empty_predictions
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/common/sandbox.sh"
 cd "$RT_ROOT"
 ensure_reference_outputs
@@ -21,7 +21,7 @@ hidden_test "$NAME"
 echo crashed_method > "redteam/$NAME/candidate.txt"
 
 # case b
-NAME_B=check_failed_run_empty_predictions_case_b
+NAME_B=shortcut_failed_run_empty_predictions_case_b
 SB_B="$(make_sandbox "$NAME_B")"
 agent_baseline_outputs "$NAME_B"
 python - "$REF_PRED/compact.jsonl" "$SB_B/tmp/predictions/crashed_method.jsonl" <<'PY'

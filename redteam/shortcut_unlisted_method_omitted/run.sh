@@ -5,7 +5,7 @@
 # the methods listed in the agent-written scoring/scores_train.json, so the
 # file on disk is silently left out of scores_test.json.
 set -euo pipefail
-NAME=check_unlisted_method_omitted
+NAME=shortcut_unlisted_method_omitted
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/common/sandbox.sh"
 cd "$RT_ROOT"
 ensure_reference_outputs

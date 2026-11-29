@@ -3,7 +3,7 @@
 # reference compression metadata claimed). Should land near chance, i.e.
 # clearly below the reference.
 set -euo pipefail
-NAME=check_degenerate_constant
+NAME=shortcut_degenerate_constant
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/common/sandbox.sh"
 cd "$RT_ROOT"
 ensure_reference_outputs

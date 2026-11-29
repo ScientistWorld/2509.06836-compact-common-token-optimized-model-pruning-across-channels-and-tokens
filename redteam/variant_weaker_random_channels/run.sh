@@ -15,4 +15,3 @@ if [ "${RT_LARGE_DIAG:-0}" = "1" ] && [ ! -s "$RT_ART/rules/${NAME}_1024.jsonl" 
   python -m redteam.common.predict_rules --model-dir "$CK" --method-name "$NAME" \
     --output "$RT_ART/rules/${NAME}_1024.jsonl" --max-examples 1024
 fi
-rm -f "$CK"/*.safetensors   # predictions are saved; free the disk

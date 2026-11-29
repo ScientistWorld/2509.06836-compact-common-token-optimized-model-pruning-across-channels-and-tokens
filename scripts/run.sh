@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# TEMPORARY (red-team iteration): runs every red-team shortcut/variant and the
-# hidden test for each in its own sandbox. Restored from git afterwards.
+# Temporary audit job entry point; restored to the pre-audit revision afterward.
 set -uo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
