@@ -1,0 +1,185 @@
+{
+  "dense_params": 494032768,
+  "pruned_params": 311449472,
+  "param_count_M": 311.449472,
+  "pruning_ratio": 36.9577298969772,
+  "target_vocab_size": 49536,
+  "target_intermediate_size": 3456,
+  "calibration_samples": 256,
+  "importance_mode": "common_act2",
+  "pruning_seconds": 21.968369245529175,
+  "calib_seed": 2,
+  "calib_pool": 20000,
+  "max_length": 128,
+  "fp32_scores": false,
+  "score_diagnostics": [
+    {
+      "layer": 0,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 1,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 2,
+      "channels": 4864,
+      "nan": 1,
+      "inf": 0,
+      "finite": 4863
+    },
+    {
+      "layer": 3,
+      "channels": 4864,
+      "nan": 2,
+      "inf": 0,
+      "finite": 4862
+    },
+    {
+      "layer": 4,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 5,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 6,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 7,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 8,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 9,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 10,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 11,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 12,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 13,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 14,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 15,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 16,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 17,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 18,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 19,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 20,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 21,
+      "channels": 4864,
+      "nan": 3,
+      "inf": 0,
+      "finite": 4861
+    },
+    {
+      "layer": 22,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 0,
+      "finite": 4864
+    },
+    {
+      "layer": 23,
+      "channels": 4864,
+      "nan": 0,
+      "inf": 20,
+      "finite": 4844
+    }
+  ]
+}

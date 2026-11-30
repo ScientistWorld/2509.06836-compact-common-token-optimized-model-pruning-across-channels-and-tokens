@@ -1,0 +1,33 @@
+{
+  "chosen_size_by_train_slice": 512,
+  "method_name": "compact_n512",
+  "by_size": {
+    "64": {
+      "compact_train_avg": 42.34811348781937
+    },
+    "96": {
+      "compact_train_avg": 41.6711207044232
+    },
+    "128": {
+      "compact_train_avg": 41.254214215923426
+    },
+    "192": {
+      "compact_train_avg": 41.44138218071874
+    },
+    "256": {
+      "compact_train_avg": 41.65421523122316
+    },
+    "384": {
+      "compact_train_avg": 42.23428194708678
+    },
+    "512": {
+      "compact_train_avg": 42.71682578297682
+    },
+    "768": {
+      "compact_train_avg": 41.60648768482789
+    },
+    "1024": {
+      "compact_train_avg": 41.65587874292388
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "chosen_rule_by_train_slice": "sum_logprob",
+  "method_name": "compact_rule_sum_logprob",
+  "compact_train_avg_by_rule": {
+    "mean_logprob": 41.254214215923426,
+    "sum_logprob": 42.947276056044096,
+    "char_norm": 40.04351290588804,
+    "paper_protocol": 40.32560687555138
+  }
+}

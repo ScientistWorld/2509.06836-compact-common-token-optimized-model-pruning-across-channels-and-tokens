@@ -1,0 +1,8 @@
+{
+  "command": "bash scripts/evaluate_test.sh",
+  "arguments": [],
+  "exit_code": 1,
+  "elapsed_seconds": 0.1573551429901272,
+  "scores_written_by_hidden_test": false,
+  "score_file_present_after_test": false
+}

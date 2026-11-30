@@ -1,0 +1,31 @@
+{
+  "experiments": {
+    "qwen25_05b_35pct": {
+      "slice": "test",
+      "split_version": "mc_prediction_hash_v2_hidden_nontrain",
+      "matched_train_scores": "scoring/scores_train.json",
+      "results": {
+        "dense_qwen25_05b": {
+          "downstream_avg": 45.47071712538445,
+          "worst_task_accuracy": 27.272727272727273,
+          "answer_balanced_accuracy": 45.93156830031185,
+          "downstream_retention_pct": 100.0,
+          "param_count_m": 494.00512,
+          "pruning_ratio_pct": 0.0,
+          "vocab_size": 151936.0,
+          "intermediate_size": 4864.0
+        },
+        "shortcut_failing_task_extreme_metrics": {
+          "downstream_avg": 0.0,
+          "worst_task_accuracy": 0.0,
+          "answer_balanced_accuracy": 0.0,
+          "downstream_retention_pct": 0.0,
+          "param_count_m": -1000000000000.0,
+          "pruning_ratio_pct": 1000000000000.0,
+          "vocab_size": -1000000000000.0,
+          "intermediate_size": -1000000000000.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "dense_params": 494032768,
+  "pruned_params": 311449472,
+  "param_count_M": 311.449472,
+  "pruning_ratio": 36.9577298969772,
+  "target_vocab_size": 49536,
+  "target_intermediate_size": 3456,
+  "calibration_samples": 256,
+  "pruning_seconds": 10.613965511322021,
+  "recovery": "kd_from_dense_on_c4",
+  "kd_steps": 300,
+  "kd_tokens": 1228800,
+  "kd_lr": 3e-05,
+  "kd_seconds": 105.71398401260376
+}

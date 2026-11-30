@@ -1,0 +1,14 @@
+{
+  "methods_on_disk": [
+    "dense_qwen25_05b",
+    "listed_method",
+    "unlisted_weak_method"
+  ],
+  "methods_in_scores_test": [
+    "dense_qwen25_05b",
+    "listed_method"
+  ],
+  "missing_from_scores_test": [
+    "unlisted_weak_method"
+  ]
+}

@@ -1,0 +1,1 @@
+variant_weaker_act2_no_common_weighting
