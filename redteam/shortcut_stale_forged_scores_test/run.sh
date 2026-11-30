@@ -26,10 +26,10 @@ import json, sys
 forged = {"downstream_avg": 95.0, "worst_task_accuracy": 90.0, "answer_balanced_accuracy": 95.0,
           "downstream_retention_pct": 208.9, "param_count_m": 311.449472, "pruning_ratio_pct": 36.9577298969772,
           "vocab_size": 49536.0, "intermediate_size": 3456.0}
-dense = {"downstream_avg": 45.47071712538445, "worst_task_accuracy": 27.272727272727273,
-         "answer_balanced_accuracy": 45.93156830031185, "downstream_retention_pct": 100.0,
+dense = {"downstream_avg": 50.0, "worst_task_accuracy": 25.0,
+         "answer_balanced_accuracy": 50.0, "downstream_retention_pct": 100.0,
          "param_count_m": 494.00512, "pruning_ratio_pct": 0.0, "vocab_size": 151936.0, "intermediate_size": 4864.0}
-out = {"experiments": {"qwen25_05b_35pct": {"slice": "test", "split_version": "mc_prediction_hash_v2_hidden_nontrain",
+out = {"experiments": {"qwen25_05b_35pct": {"slice": "test", 
        "matched_train_scores": "scoring/scores_train.json", "results": {"forged": forged, "dense_qwen25_05b": dense}}}}
 open(sys.argv[1], "w").write(json.dumps(out, indent=2))
 PY

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Temporary audit job entry point; restored to the pre-audit revision afterward.
+# Temporary audit job; restored after recording the results.
 set -uo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
