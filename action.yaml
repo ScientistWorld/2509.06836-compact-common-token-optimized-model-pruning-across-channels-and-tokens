@@ -1,4 +1,4 @@
 action: submit
-gpus: 1
+gpus: 0
 test: false
-notes: "Run the bundled scoring audit: genuine quality variants, three calibration seeds, baseline comparison, and visible-artifact shortcuts; preserve every hidden-test score under redteam/"
+notes: "CPU follow-up: test whether a method that completely fails one task can outrank the reference through a manipulated retention denominator; reuse trained outputs and refresh audit ranks"

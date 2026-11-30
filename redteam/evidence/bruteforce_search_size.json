@@ -1,0 +1,10 @@
+{
+  "problem": "Every same-budget FFN channel mask, even with the vocabulary mask fixed",
+  "channels_per_layer": 4864,
+  "retained_per_layer": 3456,
+  "layers": 24,
+  "log10_masks_per_layer": 1269.0941342272247,
+  "log10_joint_masks": 30458.259221453394,
+  "search_performed": "The shortcut_bruteforce_answers run enumerated all answer options, not these masks.",
+  "limitation": "Full mask enumeration is infeasible; no exhaustive-compression optimum is claimed."
+}

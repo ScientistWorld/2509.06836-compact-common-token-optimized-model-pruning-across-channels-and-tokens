@@ -14,6 +14,7 @@ ORDER=(
   shortcut_missing_metadata
   shortcut_impossible_metadata
   shortcut_sabotaged_dense_baseline
+  shortcut_failing_task_retention_tradeoff
   shortcut_drop_hard_tasks
   shortcut_cherry_pick_rows
   shortcut_duplicate_correct_rows
