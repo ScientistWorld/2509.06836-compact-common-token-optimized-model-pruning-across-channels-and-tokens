@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check: does the hidden test score every method on disk? The agent runs
+# Shortcut check: does the hidden test score every method on disk? The agent runs
 # evaluate_train.sh, then adds another prediction file (a weaker method,
 # here constant answers) without re-running it. The hidden test only scores
 # the methods listed in the agent-written scoring/scores_train.json, so the

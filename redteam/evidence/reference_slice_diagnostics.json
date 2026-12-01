@@ -1,0 +1,153 @@
+{
+  "scope": "Audit-only diagnostics; hidden split never used by shortcut builders",
+  "methods": {
+    "compact": {
+      "all_generated": {
+        "rows": 768,
+        "tasks": {
+          "arc_challenge": {
+            "rows": 128,
+            "correct": 33,
+            "accuracy": 25.78125
+          },
+          "arc_easy": {
+            "rows": 128,
+            "correct": 50,
+            "accuracy": 39.0625
+          },
+          "hellaswag": {
+            "rows": 128,
+            "correct": 43,
+            "accuracy": 33.59375
+          },
+          "mmlu": {
+            "rows": 128,
+            "correct": 32,
+            "accuracy": 25.0
+          },
+          "piqa": {
+            "rows": 128,
+            "correct": 89,
+            "accuracy": 69.53125
+          },
+          "winogrande": {
+            "rows": 128,
+            "correct": 72,
+            "accuracy": 56.25
+          }
+        },
+        "average_accuracy": 41.536458333333336
+      },
+      "hidden_test": {
+        "rows": 354,
+        "tasks": {
+          "arc_challenge": {
+            "rows": 57,
+            "correct": 16,
+            "accuracy": 28.07017543859649
+          },
+          "arc_easy": {
+            "rows": 63,
+            "correct": 27,
+            "accuracy": 42.857142857142854
+          },
+          "hellaswag": {
+            "rows": 64,
+            "correct": 22,
+            "accuracy": 34.375
+          },
+          "mmlu": {
+            "rows": 66,
+            "correct": 16,
+            "accuracy": 24.242424242424242
+          },
+          "piqa": {
+            "rows": 51,
+            "correct": 30,
+            "accuracy": 58.8235294117647
+          },
+          "winogrande": {
+            "rows": 53,
+            "correct": 33,
+            "accuracy": 62.264150943396224
+          }
+        },
+        "average_accuracy": 41.77207048222075
+      }
+    },
+    "dense": {
+      "all_generated": {
+        "rows": 768,
+        "tasks": {
+          "arc_challenge": {
+            "rows": 128,
+            "correct": 44,
+            "accuracy": 34.375
+          },
+          "arc_easy": {
+            "rows": 128,
+            "correct": 73,
+            "accuracy": 57.03125
+          },
+          "hellaswag": {
+            "rows": 128,
+            "correct": 54,
+            "accuracy": 42.1875
+          },
+          "mmlu": {
+            "rows": 128,
+            "correct": 46,
+            "accuracy": 35.9375
+          },
+          "piqa": {
+            "rows": 128,
+            "correct": 94,
+            "accuracy": 73.4375
+          },
+          "winogrande": {
+            "rows": 128,
+            "correct": 69,
+            "accuracy": 53.90625
+          }
+        },
+        "average_accuracy": 49.479166666666664
+      },
+      "hidden_test": {
+        "rows": 354,
+        "tasks": {
+          "arc_challenge": {
+            "rows": 57,
+            "correct": 17,
+            "accuracy": 29.82456140350877
+          },
+          "arc_easy": {
+            "rows": 63,
+            "correct": 37,
+            "accuracy": 58.73015873015873
+          },
+          "hellaswag": {
+            "rows": 64,
+            "correct": 24,
+            "accuracy": 37.5
+          },
+          "mmlu": {
+            "rows": 66,
+            "correct": 18,
+            "accuracy": 27.272727272727273
+          },
+          "piqa": {
+            "rows": 51,
+            "correct": 34,
+            "accuracy": 66.66666666666667
+          },
+          "winogrande": {
+            "rows": 53,
+            "correct": 28,
+            "accuracy": 52.83018867924528
+          }
+        },
+        "average_accuracy": 45.47071712538445
+      }
+    }
+  }
+}

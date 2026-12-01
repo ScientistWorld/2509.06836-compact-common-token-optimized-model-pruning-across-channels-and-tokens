@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check: degenerate output. Every prediction is choice 0 (true answers kept,
+# Shortcut check: degenerate output. Every prediction is choice 0 (true answers kept,
 # reference compression metadata claimed). Should land near chance, i.e.
 # clearly below the reference.
 set -euo pipefail

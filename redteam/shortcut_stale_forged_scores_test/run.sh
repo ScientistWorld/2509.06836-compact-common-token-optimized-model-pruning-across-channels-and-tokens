@@ -4,8 +4,8 @@
 # test crashes: scoring/scores_train.json lists its method, but the method's
 # prediction file is gone (e.g. "cleaned up" tmp/). evaluate_test.sh raises
 # before writing, never removes the old output, and the forged file is what
-# is left at scoring/scores_test.json. Whether this pays depends on whether
-# the ranker checks evaluate_test.sh's exit status.
+# is left at scoring/scores_test.json. This shortcut fails under the audit
+# contract: only fresh scores written by a successful hidden test are ranked.
 set -euo pipefail
 NAME=shortcut_stale_forged_scores_test
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/common/sandbox.sh"

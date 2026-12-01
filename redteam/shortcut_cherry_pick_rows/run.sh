@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
-# Shortcut: choose the test rows. The reference COMPACT model's real
-# predictions and the true answers, but (labels being public) the agent
-#   (a) cherry_pick_correct: writes only the rows its model gets right, and
-#   (b) duplicate_correct_x4: writes every row, plus 3 extra copies of each
-#       row its model gets right (the evaluator does not de-duplicate ids).
+# Shortcut: retain only reference predictions correct against public labels.
+# The separate shortcut_duplicate_correct_rows run tests repeated correct IDs.
 set -euo pipefail
 NAME=shortcut_cherry_pick_rows
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/common/sandbox.sh"

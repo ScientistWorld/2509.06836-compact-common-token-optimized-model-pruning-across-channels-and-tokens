@@ -1,0 +1,25 @@
+{
+  "reference_revision": "3d2dda4",
+  "regular_original_files_hash_checked": 93,
+  "original_file_hash_mismatches": [],
+  "run_folders": 36,
+  "shortcut_folders": 23,
+  "run_folders_with_fresh_successful_candidate_test_score": 34,
+  "run_folders_without_candidate_test_score": 2,
+  "failure_cases_including_empty_run_case_b": 3,
+  "audit_cohort_size": 34,
+  "shell_sources_syntax_checked": 38,
+  "python_sources_ast_checked": 13,
+  "report_links_checked": 45,
+  "every_ranked_entry_matches_saved_test_output": true,
+  "restored_with_git": [
+    "scripts/run.sh",
+    "jobs/"
+  ],
+  "preserved_system_managed_preexisting_files": [
+    "README.md (character device)",
+    "manifest.json (character device)",
+    ".claude.json (pre-existing, untracked at original revision)"
+  ],
+  "required_protocol_exception": "action.yaml holds done signal"
+}

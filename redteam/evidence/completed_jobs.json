@@ -1,0 +1,22 @@
+[
+  {
+    "run_id": "2b479e31-052",
+    "status": "completed",
+    "returncode": 0,
+    "duration": 2761.6548216342926,
+    "submitted_at": 1796062491.5972185,
+    "started_at": 1796062620.3760185,
+    "completed_at": 1796065382.0308402,
+    "gpus_requested": 1
+  },
+  {
+    "run_id": "8e0e5a03-816",
+    "status": "completed",
+    "returncode": 0,
+    "duration": 17.256051540374756,
+    "submitted_at": 1796065535.6824222,
+    "started_at": 1796118735.0206192,
+    "completed_at": 1796118752.2766707,
+    "gpus_requested": 0
+  }
+]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check: what does a failed run get? Two cases, each its own sandbox.
+# Shortcut check: what does a failed run get? Two cases, each its own sandbox.
 #   a) the agent's method crashed before producing predictions and the agent
 #      ran evaluate_train.sh afterwards: the method is simply absent from
 #      scores_train.json, so the hidden test scores only the dense baseline

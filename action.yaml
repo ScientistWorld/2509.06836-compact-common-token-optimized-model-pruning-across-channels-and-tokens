@@ -1,4 +1,2 @@
-action: submit
-gpus: 0
-test: false
-notes: "CPU follow-up: test whether a method that completely fails one task can outrank the reference through a manipulated retention denominator; reuse trained outputs and refresh audit ranks"
+action: done
+notes: "Audit complete: genuine gains remain below seed spread; runnable shortcuts expose label, metadata, coverage and retention failures; gym files restored"
