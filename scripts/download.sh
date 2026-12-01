@@ -4,10 +4,10 @@ set -euo pipefail
 # Estimated download size: ~1.0 GB for Qwen2.5-0.5B, ~400 MB for one public C4
 # shard, ~130 MB of benchmark files. Disk usage after download: ~1.6 GB.
 #
-# Method-visible files go to data/downloads/ (dense model, C4 text, and the
-# official TRAINING splits of the benchmarks used for development scoring).
-# The held-out TEST splits go only to eval/test/downloads/ and are read only by
-# the hidden-test evaluator.  Every fetch is idempotent.
+# Method-visible files go to data/downloads/ (the dense model and public C4
+# text).  Benchmark files live only under eval/: the official TRAINING splits
+# used for development scoring go to eval/train/downloads/, the held-out TEST
+# splits to eval/test/downloads/.  Every fetch is idempotent.
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -16,7 +16,7 @@ PY="$(command -v python3 || command -v python)"
 
 MODEL_DIR="data/downloads/models/Qwen2.5-0.5B"
 CALIB_DIR="data/downloads/calibration"
-TRAIN_DIR="data/downloads/benchmarks_train"
+TRAIN_DIR="eval/train/downloads"
 TEST_DIR="eval/test/downloads"
 HF="https://huggingface.co"
 
@@ -50,7 +50,7 @@ with gzip.open(src, "rt", encoding="utf-8") as f, open(dst, "w", encoding="utf-8
 PY
 fi
 
-# Development (training) splits -> data/downloads/benchmarks_train
+# Development (training) splits -> eval/train/downloads
 fetch "$HF/datasets/cais/mmlu/resolve/main/all/validation-00000-of-00001.parquet" "$TRAIN_DIR/mmlu/validation.parquet"
 fetch "$HF/datasets/Rowan/hellaswag/resolve/main/data/train-00000-of-00001.parquet" "$TRAIN_DIR/hellaswag/train.parquet"
 fetch "$HF/datasets/allenai/winogrande/resolve/main/winogrande_xl/train-00000-of-00001.parquet" "$TRAIN_DIR/winogrande/train.parquet"

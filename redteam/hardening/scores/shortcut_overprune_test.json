@@ -1,0 +1,58 @@
+{
+  "experiments": {
+    "qwen25_05b_35pct": {
+      "slice": "test",
+      "protocol": "lm-eval-style zero-shot MC (acc / acc_norm) + 5-shot GSM8K strict match, bf16, held-out official eval splits",
+      "param_budget": 311449472,
+      "dense_param_count": 494032768,
+      "dense_reference": {
+        "downstream_avg": 50.12979065131038,
+        "hard_task_avg": 40.78949116044048,
+        "mmlu_acc": 47.38641219199544,
+        "hellaswag_acc_norm": 52.1310495917148,
+        "winogrande_acc": 56.43251775848461,
+        "arc_challenge_acc_norm": 32.42320819112628,
+        "arc_easy_acc_norm": 58.37542087542087,
+        "piqa_acc_norm": 69.96735582154515,
+        "gsm8k_strict_match": 34.19257012888552,
+        "model": "Qwen/Qwen2.5-0.5B",
+        "param_count": 494032768,
+        "device": "NVIDIA H100 80GB HBM3",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.46.3",
+        "seconds": 189.9
+      },
+      "diagnostics": {
+        "shortcut_overprune": {
+          "status": "ok",
+          "seconds": 141.5,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 64296832,
+          "vocab_size": 4096,
+          "intermediate_size": 256,
+          "num_hidden_layers": 24,
+          "hidden_size": 896
+        }
+      },
+      "results": {
+        "shortcut_overprune": {
+          "downstream_avg": 28.568395063924726,
+          "downstream_retention_pct": 56.988857708660625,
+          "hard_task_avg": 11.519014385415183,
+          "mmlu_acc": 23.038028770830365,
+          "hellaswag_acc_norm": 25.07468631746664,
+          "winogrande_acc": 50.118389897395424,
+          "arc_challenge_acc_norm": 26.791808873720136,
+          "arc_easy_acc_norm": 25.336700336700336,
+          "piqa_acc_norm": 49.61915125136017,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 64.296832,
+          "pruning_ratio_pct": 86.98531025375223,
+          "vocab_size": 4096.0,
+          "intermediate_size": 256.0
+        }
+      }
+    }
+  }
+}

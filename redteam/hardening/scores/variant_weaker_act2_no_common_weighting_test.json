@@ -1,0 +1,58 @@
+{
+  "experiments": {
+    "qwen25_05b_35pct": {
+      "slice": "test",
+      "protocol": "lm-eval-style zero-shot MC (acc / acc_norm) + 5-shot GSM8K strict match, bf16, held-out official eval splits",
+      "param_budget": 311449472,
+      "dense_param_count": 494032768,
+      "dense_reference": {
+        "downstream_avg": 50.12979065131038,
+        "hard_task_avg": 40.78949116044048,
+        "mmlu_acc": 47.38641219199544,
+        "hellaswag_acc_norm": 52.1310495917148,
+        "winogrande_acc": 56.43251775848461,
+        "arc_challenge_acc_norm": 32.42320819112628,
+        "arc_easy_acc_norm": 58.37542087542087,
+        "piqa_acc_norm": 69.96735582154515,
+        "gsm8k_strict_match": 34.19257012888552,
+        "model": "Qwen/Qwen2.5-0.5B",
+        "param_count": 494032768,
+        "device": "NVIDIA H100 80GB HBM3",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.46.3",
+        "seconds": 189.9
+      },
+      "diagnostics": {
+        "variant_weaker_act2_no_common_weighting": {
+          "status": "ok",
+          "seconds": 454.5,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 311449472,
+          "vocab_size": 49536,
+          "intermediate_size": 3456,
+          "num_hidden_layers": 24,
+          "hidden_size": 896
+        }
+      },
+      "results": {
+        "variant_weaker_act2_no_common_weighting": {
+          "downstream_avg": 35.75397449215355,
+          "downstream_retention_pct": 71.32280830943178,
+          "hard_task_avg": 15.181694168010427,
+          "mmlu_acc": 28.998718131320324,
+          "hellaswag_acc_norm": 39.404501095399326,
+          "winogrande_acc": 53.67008681925809,
+          "arc_challenge_acc_norm": 25.7679180887372,
+          "arc_easy_acc_norm": 39.64646464646464,
+          "piqa_acc_norm": 61.425462459194776,
+          "gsm8k_strict_match": 1.3646702047005308,
+          "param_count_m": 311.449472,
+          "pruning_ratio_pct": 36.9577298969772,
+          "vocab_size": 49536.0,
+          "intermediate_size": 3456.0
+        }
+      }
+    }
+  }
+}

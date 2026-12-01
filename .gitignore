@@ -239,3 +239,4 @@ data/downloads/
 eval/test/downloads/
 submissions/*
 !submissions/README.md
+eval/train/downloads/

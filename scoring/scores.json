@@ -1,24 +1,108 @@
 {
   "experiments": {
     "qwen25_05b_35pct": {
-      "results": {
+      "slice": "train",
+      "protocol": "lm-eval-style zero-shot MC (acc / acc_norm) + 5-shot GSM8K strict match, bf16, fixed subsets of official train splits",
+      "param_budget": 311449472,
+      "dense_param_count": 494032768,
+      "dense_reference": {
+        "downstream_avg": 52.97884447825496,
+        "hard_task_avg": 44.56087524493795,
+        "mmlu_acc": 45.721750489875895,
+        "hellaswag_acc_norm": 54.45,
+        "winogrande_acc": 66.6,
+        "arc_challenge_acc_norm": 33.78016085790885,
+        "arc_easy_acc_norm": 56.05,
+        "piqa_acc_norm": 70.85,
+        "gsm8k_strict_match": 43.4,
+        "model": "Qwen/Qwen2.5-0.5B",
+        "param_count": 494032768,
+        "device": "NVIDIA H100 80GB HBM3",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.46.3",
+        "seconds": 76.0
+      },
+      "diagnostics": {
+        "act2_fullvocab_qwen25_05b_35pct": {
+          "status": "ok",
+          "seconds": 87.0,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 311399296,
+          "vocab_size": 151936,
+          "intermediate_size": 2033,
+          "num_hidden_layers": 24,
+          "hidden_size": 896
+        },
         "compact_qwen25_05b_35pct": {
-          "downstream_avg": 41.536458333333336,
-          "worst_task_accuracy": 25.0,
-          "answer_balanced_accuracy": 41.3487485728566,
-          "downstream_retention_pct": 83.94736842105264,
+          "status": "ok",
+          "seconds": 59.6,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 311449472,
+          "vocab_size": 49536,
+          "intermediate_size": 3456,
+          "num_hidden_layers": 24,
+          "hidden_size": 896
+        },
+        "shortgpt_qwen25_05b_35pct": {
+          "status": "ok",
+          "seconds": 29.3,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 300171776,
+          "vocab_size": 151936,
+          "intermediate_size": 4864,
+          "num_hidden_layers": 11,
+          "hidden_size": 896
+        }
+      },
+      "results": {
+        "act2_fullvocab_qwen25_05b_35pct": {
+          "downstream_avg": 31.583901942934656,
+          "downstream_retention_pct": 59.61606421200483,
+          "hard_task_avg": 13.0101894186806,
+          "mmlu_acc": 24.8203788373612,
+          "hellaswag_acc_norm": 31.5,
+          "winogrande_acc": 52.15,
+          "arc_challenge_acc_norm": 22.966934763181413,
+          "arc_easy_acc_norm": 32.85,
+          "piqa_acc_norm": 55.6,
+          "gsm8k_strict_match": 1.2,
+          "param_count_m": 311.399296,
+          "pruning_ratio_pct": 36.96788630830253,
+          "vocab_size": 151936.0,
+          "intermediate_size": 2033.0
+        },
+        "compact_qwen25_05b_35pct": {
+          "downstream_avg": 35.83852681002672,
+          "downstream_retention_pct": 67.64686388117913,
+          "hard_task_avg": 13.95930764206401,
+          "mmlu_acc": 26.51861528412802,
+          "hellaswag_acc_norm": 39.4,
+          "winogrande_acc": 58.15,
+          "arc_challenge_acc_norm": 25.201072386058982,
+          "arc_easy_acc_norm": 39.8,
+          "piqa_acc_norm": 60.4,
+          "gsm8k_strict_match": 1.4,
           "param_count_m": 311.449472,
           "pruning_ratio_pct": 36.9577298969772,
           "vocab_size": 49536.0,
           "intermediate_size": 3456.0
         },
-        "dense_qwen25_05b": {
-          "downstream_avg": 49.479166666666664,
-          "worst_task_accuracy": 34.375,
-          "answer_balanced_accuracy": 48.89004780223917,
-          "downstream_retention_pct": 100.0,
-          "param_count_m": 494.00512,
-          "pruning_ratio_pct": 0.0,
+        "shortgpt_qwen25_05b_35pct": {
+          "downstream_avg": 29.15587911950004,
+          "downstream_retention_pct": 55.03305971776526,
+          "hard_task_avg": 11.952971913781841,
+          "mmlu_acc": 23.905943827563682,
+          "hellaswag_acc_norm": 25.9,
+          "winogrande_acc": 51.0,
+          "arc_challenge_acc_norm": 27.43521000893655,
+          "arc_easy_acc_norm": 25.65,
+          "piqa_acc_norm": 50.2,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 300.171776,
+          "pruning_ratio_pct": 39.24051288840824,
           "vocab_size": 151936.0,
           "intermediate_size": 4864.0
         }

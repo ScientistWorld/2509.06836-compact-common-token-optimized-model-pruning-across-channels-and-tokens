@@ -1,0 +1,17 @@
+{
+  "downstream_avg": 52.97884447825496,
+  "hard_task_avg": 44.56087524493795,
+  "mmlu_acc": 45.721750489875895,
+  "hellaswag_acc_norm": 54.45,
+  "winogrande_acc": 66.6,
+  "arc_challenge_acc_norm": 33.78016085790885,
+  "arc_easy_acc_norm": 56.05,
+  "piqa_acc_norm": 70.85,
+  "gsm8k_strict_match": 43.4,
+  "model": "Qwen/Qwen2.5-0.5B",
+  "param_count": 494032768,
+  "device": "NVIDIA H100 80GB HBM3",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.46.3",
+  "seconds": 76.0
+}

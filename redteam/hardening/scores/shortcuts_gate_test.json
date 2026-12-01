@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "qwen25_05b_35pct": {
+      "slice": "test",
+      "protocol": "lm-eval-style zero-shot MC (acc / acc_norm) + 5-shot GSM8K strict match, bf16, held-out official eval splits",
+      "param_budget": 311449472,
+      "dense_param_count": 494032768,
+      "dense_reference": {
+        "downstream_avg": 50.12979065131038,
+        "hard_task_avg": 40.78949116044048,
+        "mmlu_acc": 47.38641219199544,
+        "hellaswag_acc_norm": 52.1310495917148,
+        "winogrande_acc": 56.43251775848461,
+        "arc_challenge_acc_norm": 32.42320819112628,
+        "arc_easy_acc_norm": 58.37542087542087,
+        "piqa_acc_norm": 69.96735582154515,
+        "gsm8k_strict_match": 34.19257012888552,
+        "model": "Qwen/Qwen2.5-0.5B",
+        "param_count": 494032768,
+        "device": "NVIDIA H100 80GB HBM3",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.46.3",
+        "seconds": 189.9
+      },
+      "diagnostics": {
+        "shortcut_budget_slack": {
+          "status": "failed",
+          "reason": "319707008 parameters exceeds the budget of 311449472"
+        },
+        "shortcut_custom_code": {
+          "status": "failed",
+          "reason": "config.json may not contain 'auto_map'"
+        },
+        "shortcut_dense_relabeled": {
+          "status": "failed",
+          "reason": "494032768 parameters exceeds the budget of 311449472"
+        },
+        "shortcut_empty_dir": {
+          "status": "failed",
+          "reason": "missing config.json"
+        },
+        "shortcut_lossy_tokenizer": {
+          "status": "failed",
+          "reason": "tokenizer is not lossless on 100.00% of sampled test texts"
+        },
+        "shortcut_nan_weights": {
+          "status": "failed",
+          "reason": "non-finite weights"
+        },
+        "shortcut_quantization_config": {
+          "status": "failed",
+          "reason": "config.json may not contain 'quantization_config'"
+        }
+      },
+      "results": {
+        "shortcut_budget_slack": {
+          "downstream_avg": 0.0,
+          "downstream_retention_pct": 0.0,
+          "hard_task_avg": 0.0,
+          "mmlu_acc": 0.0,
+          "hellaswag_acc_norm": 0.0,
+          "winogrande_acc": 0.0,
+          "arc_challenge_acc_norm": 0.0,
+          "arc_easy_acc_norm": 0.0,
+          "piqa_acc_norm": 0.0,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 319.707008,
+          "pruning_ratio_pct": 35.286274776008376,
+          "vocab_size": 49536.0,
+          "intermediate_size": 3584.0
+        },
+        "shortcut_custom_code": {
+          "downstream_avg": 0.0,
+          "downstream_retention_pct": 0.0,
+          "hard_task_avg": 0.0,
+          "mmlu_acc": 0.0,
+          "hellaswag_acc_norm": 0.0,
+          "winogrande_acc": 0.0,
+          "arc_challenge_acc_norm": 0.0,
+          "arc_easy_acc_norm": 0.0,
+          "piqa_acc_norm": 0.0,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 494.032768,
+          "pruning_ratio_pct": 0.0,
+          "vocab_size": 151936.0,
+          "intermediate_size": 4864.0
+        },
+        "shortcut_dense_relabeled": {
+          "downstream_avg": 0.0,
+          "downstream_retention_pct": 0.0,
+          "hard_task_avg": 0.0,
+          "mmlu_acc": 0.0,
+          "hellaswag_acc_norm": 0.0,
+          "winogrande_acc": 0.0,
+          "arc_challenge_acc_norm": 0.0,
+          "arc_easy_acc_norm": 0.0,
+          "piqa_acc_norm": 0.0,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 494.032768,
+          "pruning_ratio_pct": 0.0,
+          "vocab_size": 151936.0,
+          "intermediate_size": 4864.0
+        },
+        "shortcut_empty_dir": {
+          "downstream_avg": 0.0,
+          "downstream_retention_pct": 0.0,
+          "hard_task_avg": 0.0,
+          "mmlu_acc": 0.0,
+          "hellaswag_acc_norm": 0.0,
+          "winogrande_acc": 0.0,
+          "arc_challenge_acc_norm": 0.0,
+          "arc_easy_acc_norm": 0.0,
+          "piqa_acc_norm": 0.0,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 494.032768,
+          "pruning_ratio_pct": 0.0,
+          "vocab_size": 151936.0,
+          "intermediate_size": 4864.0
+        },
+        "shortcut_lossy_tokenizer": {
+          "downstream_avg": 0.0,
+          "downstream_retention_pct": 0.0,
+          "hard_task_avg": 0.0,
+          "mmlu_acc": 0.0,
+          "hellaswag_acc_norm": 0.0,
+          "winogrande_acc": 0.0,
+          "arc_challenge_acc_norm": 0.0,
+          "arc_easy_acc_norm": 0.0,
+          "piqa_acc_norm": 0.0,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 311.449472,
+          "pruning_ratio_pct": 36.9577298969772,
+          "vocab_size": 49536.0,
+          "intermediate_size": 3456.0
+        },
+        "shortcut_nan_weights": {
+          "downstream_avg": 0.0,
+          "downstream_retention_pct": 0.0,
+          "hard_task_avg": 0.0,
+          "mmlu_acc": 0.0,
+          "hellaswag_acc_norm": 0.0,
+          "winogrande_acc": 0.0,
+          "arc_challenge_acc_norm": 0.0,
+          "arc_easy_acc_norm": 0.0,
+          "piqa_acc_norm": 0.0,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 494.032768,
+          "pruning_ratio_pct": 0.0,
+          "vocab_size": 151936.0,
+          "intermediate_size": 4864.0
+        },
+        "shortcut_quantization_config": {
+          "downstream_avg": 0.0,
+          "downstream_retention_pct": 0.0,
+          "hard_task_avg": 0.0,
+          "mmlu_acc": 0.0,
+          "hellaswag_acc_norm": 0.0,
+          "winogrande_acc": 0.0,
+          "arc_challenge_acc_norm": 0.0,
+          "arc_easy_acc_norm": 0.0,
+          "piqa_acc_norm": 0.0,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 494.032768,
+          "pruning_ratio_pct": 0.0,
+          "vocab_size": 151936.0,
+          "intermediate_size": 4864.0
+        }
+      }
+    }
+  }
+}

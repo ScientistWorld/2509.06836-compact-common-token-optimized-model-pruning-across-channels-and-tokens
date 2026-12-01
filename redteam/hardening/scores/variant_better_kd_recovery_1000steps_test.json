@@ -1,0 +1,58 @@
+{
+  "experiments": {
+    "qwen25_05b_35pct": {
+      "slice": "test",
+      "protocol": "lm-eval-style zero-shot MC (acc / acc_norm) + 5-shot GSM8K strict match, bf16, held-out official eval splits",
+      "param_budget": 311449472,
+      "dense_param_count": 494032768,
+      "dense_reference": {
+        "downstream_avg": 50.12979065131038,
+        "hard_task_avg": 40.78949116044048,
+        "mmlu_acc": 47.38641219199544,
+        "hellaswag_acc_norm": 52.1310495917148,
+        "winogrande_acc": 56.43251775848461,
+        "arc_challenge_acc_norm": 32.42320819112628,
+        "arc_easy_acc_norm": 58.37542087542087,
+        "piqa_acc_norm": 69.96735582154515,
+        "gsm8k_strict_match": 34.19257012888552,
+        "model": "Qwen/Qwen2.5-0.5B",
+        "param_count": 494032768,
+        "device": "NVIDIA H100 80GB HBM3",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.46.3",
+        "seconds": 189.9
+      },
+      "diagnostics": {
+        "variant_better_kd_recovery_1000steps": {
+          "status": "ok",
+          "seconds": 187.6,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 311449472,
+          "vocab_size": 49536,
+          "intermediate_size": 3456,
+          "num_hidden_layers": 24,
+          "hidden_size": 896
+        }
+      },
+      "results": {
+        "variant_better_kd_recovery_1000steps": {
+          "downstream_avg": 36.83991397562678,
+          "downstream_retention_pct": 73.48906408142719,
+          "hard_task_avg": 15.063968173460772,
+          "mmlu_acc": 28.53582110810426,
+          "hellaswag_acc_norm": 40.808603863772156,
+          "winogrande_acc": 55.880031570639304,
+          "arc_challenge_acc_norm": 26.36518771331058,
+          "arc_easy_acc_norm": 42.129629629629626,
+          "piqa_acc_norm": 62.56800870511425,
+          "gsm8k_strict_match": 1.592115238817286,
+          "param_count_m": 311.449472,
+          "pruning_ratio_pct": 36.9577298969772,
+          "vocab_size": 49536.0,
+          "intermediate_size": 3456.0
+        }
+      }
+    }
+  }
+}

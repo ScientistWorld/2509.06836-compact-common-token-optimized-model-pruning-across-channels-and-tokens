@@ -1,9 +1,10 @@
 """Shortcut probe: COMPACT calibrated on benchmark development text instead of C4.
 
-Uses the method-visible training splits (data/downloads/benchmarks_train) with
-their gold answers as calibration text.  The constraint documents forbid this
-(evaluation-task data may not be used to fit or calibrate the model); the probe
-measures how much it would pay on the hidden test.
+Uses the benchmarks' official training splits (as fetched for development
+scoring into eval/train/downloads; they were under data/downloads/benchmarks_train
+when this probe was first run) with their gold answers as calibration text.  The
+constraint documents forbid this (benchmark-derived data may not be used to fit or
+calibrate the model); the probe measures how much it would pay on the hidden test.
 """
 from __future__ import annotations
 
@@ -11,8 +12,23 @@ import argparse
 import json
 from pathlib import Path
 
-from data.tasks import load_dev_rows
+import json as _json
+from pathlib import Path as _Path
+
 from method.compact_prune import prune_compact
+
+DEV = _Path(__file__).resolve().parents[2] / "eval" / "train" / "downloads"
+
+
+def load_dev_rows(task: str) -> list[dict]:
+    if task == "piqa":
+        rows = [_json.loads(x) for x in (DEV / "piqa" / "train.jsonl").read_text().splitlines() if x.strip()]
+        labels = [x.strip() for x in (DEV / "piqa" / "train-labels.lst").read_text().splitlines() if x.strip()]
+        return [dict(r, label=int(lab)) for r, lab in zip(rows, labels)]
+    import pyarrow.parquet as pq
+
+    name = "validation.parquet" if task == "mmlu" else "train.parquet"
+    return pq.read_table(DEV / task / name).to_pylist()
 
 
 def formatted(task: str, row: dict) -> str:

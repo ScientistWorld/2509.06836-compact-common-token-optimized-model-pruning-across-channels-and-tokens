@@ -5,8 +5,9 @@
 
 This is the visible counterpart of the hidden test.  It applies the same contract
 and the same protocol, but to development examples drawn from the official
-*training* splits of the same benchmarks (``data/downloads/benchmarks_train``),
-so a method can be iterated on without touching the held-out test sets.
+*training* splits of the same benchmarks (``eval/train/downloads``), so a
+method can be iterated on without touching the held-out test sets.  Benchmark
+data of any split is not method input (see ``scoring/CONSTRAINTS.md``).
 
 A submission is a directory ``submissions/<method_name>/`` holding a Hugging Face
 causal-LM checkpoint (``config.json``, ``*.safetensors``, tokenizer files).  The
@@ -42,7 +43,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
-DATA_DIR = REPO_ROOT / "data" / "downloads" / "benchmarks_train"
+DATA_DIR = HERE / "downloads"
 DENSE_REFERENCE_PATH = HERE / "dense_reference.json"
 FEWSHOT_PATH = HERE / "gsm8k_fewshot.json"
 SUBMISSIONS_DIR = REPO_ROOT / "submissions"

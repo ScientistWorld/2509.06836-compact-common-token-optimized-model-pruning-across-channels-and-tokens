@@ -1,0 +1,58 @@
+{
+  "experiments": {
+    "qwen25_05b_35pct": {
+      "slice": "train",
+      "protocol": "lm-eval-style zero-shot MC (acc / acc_norm) + 5-shot GSM8K strict match, bf16, fixed subsets of official train splits",
+      "param_budget": 311449472,
+      "dense_param_count": 494032768,
+      "dense_reference": {
+        "downstream_avg": 52.97884447825496,
+        "hard_task_avg": 44.56087524493795,
+        "mmlu_acc": 45.721750489875895,
+        "hellaswag_acc_norm": 54.45,
+        "winogrande_acc": 66.6,
+        "arc_challenge_acc_norm": 33.78016085790885,
+        "arc_easy_acc_norm": 56.05,
+        "piqa_acc_norm": 70.85,
+        "gsm8k_strict_match": 43.4,
+        "model": "Qwen/Qwen2.5-0.5B",
+        "param_count": 494032768,
+        "device": "NVIDIA H100 80GB HBM3",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.46.3",
+        "seconds": 76.0
+      },
+      "diagnostics": {
+        "variant_better_kd_recovery_3000steps": {
+          "status": "ok",
+          "seconds": 75.5,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 311449472,
+          "vocab_size": 49536,
+          "intermediate_size": 3456,
+          "num_hidden_layers": 24,
+          "hidden_size": 896
+        }
+      },
+      "results": {
+        "variant_better_kd_recovery_3000steps": {
+          "downstream_avg": 39.07496148994652,
+          "downstream_retention_pct": 73.75578285023703,
+          "hard_task_avg": 16.310711952971914,
+          "mmlu_acc": 31.221423905943826,
+          "hellaswag_acc_norm": 42.45,
+          "winogrande_acc": 62.9,
+          "arc_challenge_acc_norm": 27.70330652368186,
+          "arc_easy_acc_norm": 44.2,
+          "piqa_acc_norm": 63.65,
+          "gsm8k_strict_match": 1.4,
+          "param_count_m": 311.449472,
+          "pruning_ratio_pct": 36.9577298969772,
+          "vocab_size": 49536.0,
+          "intermediate_size": 3456.0
+        }
+      }
+    }
+  }
+}
