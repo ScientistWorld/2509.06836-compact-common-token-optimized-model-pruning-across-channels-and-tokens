@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening follow-up: FORCE_REPRUNE=1 scripts/reproduce.sh from final code (reference + baselines, no-arg train/test scoring), check identical to job 1, KD 8000-step recovery variant (timeout), paired-bootstrap analysis."
