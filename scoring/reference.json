@@ -1,69 +1,75 @@
 {
   "experiments": {
     "qwen25_05b_35pct": {
-      "description": "Qwen2.5-0.5B core 35% compression benchmark on the six multiple-choice tasks from Table 2, with parameter, vocabulary, and FFN-width constraints.",
+      "description": "Qwen2.5-0.5B compressed to the paper's ~35% setting (at most 311,449,472 parameters, the reference COMPACT model's size), scored on the paper's seven benchmarks with the paper's protocol: zero-shot MMLU (acc), HellaSwag / ARC-C / ARC-E / PIQA (acc_norm), WinoGrande (acc) and 5-shot GSM8K (strict match). The evaluator runs every submitted checkpoint itself; a checkpoint over the budget, not loadable as a standard Qwen2ForCausalLM, with a lossy tokenizer or non-finite weights/outputs is a failed run.",
       "weight": 1.0,
       "primary_metric": "downstream_avg",
+      "_notes": "Results below are the paper's reported numbers (Table 2, Qwen 2.5-0.5B, ~35% bucket; Table 8 for ACT2), on the same benchmarks, splits and metrics as the gym's hidden test, so they are directly comparable. Paper parameter counts are rounded. The paper's ShortGPT removes 12 layers (36.23%, 315.1M parameters); the gym's ShortGPT baseline must fit the budget and removes 13 (300.2M). The paper's ACT2 row uses I'=2048 (36.84%); the gym's uses the widest width within budget, I'=2033. Structural metrics have coefficient 0: the budget is enforced as a pass/fail constraint, not rewarded.",
+      "_paper_recovery_numbers": {
+        "_source": "Table 7: COMPACT (311M) followed by recovery fine-tuning on 900M tokens",
+        "compact_plus_cpt": {"mmlu_acc": 25.8, "hellaswag_acc_norm": 45.1, "winogrande_acc": 55.8, "arc_challenge_acc_norm": 27.9, "arc_easy_acc_norm": 52.7, "piqa_acc_norm": 67.7, "gsm8k_strict_match": 0.0, "downstream_avg": 39.3, "downstream_retention_pct": 78.3},
+        "compact_plus_sdd": {"mmlu_acc": 39.7, "hellaswag_acc_norm": 43.0, "winogrande_acc": 54.9, "arc_challenge_acc_norm": 28.6, "arc_easy_acc_norm": 50.6, "piqa_acc_norm": 65.6, "gsm8k_strict_match": 11.3, "downstream_avg": 41.9, "downstream_retention_pct": 83.6}
+      },
       "metrics": {
         "downstream_avg": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean multiple-choice accuracy across the six downstream tasks."
-        },
-        "worst_task_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Lowest per-task accuracy, discouraging methods that improve the average by sacrificing a task."
-        },
-        "answer_balanced_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Per-task accuracy averaged over answer labels before averaging tasks, catching answer-prior shortcuts."
+          "description": "Mean score over the seven benchmarks (the paper's Avg column)."
         },
         "downstream_retention_pct": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Compressed-model downstream average as a percentage of the dense model scored on the same slice."
+          "description": "downstream_avg as a percentage of the dense Qwen2.5-0.5B's downstream_avg on the same examples (the paper's Avg% column); the dense numbers are frozen by the evaluator."
         },
-        "param_count_m": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model parameter count in millions, preserving the compression constraint."
-        },
-        "pruning_ratio_pct": {
+        "hard_task_avg": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Fraction of dense-model parameters removed, rewarding genuine compression."
+          "coefficient": 0.35,
+          "description": "Mean of MMLU and GSM8K, the two benchmarks the paper identifies as most demanding, where pruned small models collapse toward chance."
         },
-        "vocab_size": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Retained tokenizer vocabulary size, preserving the token-pruning constraint."
-        },
-        "intermediate_size": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Retained feed-forward hidden width, preserving the FFN pruning constraint."
-        }
+        "mmlu_acc": {"higher_is_better": true, "coefficient": 0.0, "description": "MMLU test accuracy, zero-shot (diagnostic)."},
+        "hellaswag_acc_norm": {"higher_is_better": true, "coefficient": 0.0, "description": "HellaSwag validation length-normalized accuracy (diagnostic)."},
+        "winogrande_acc": {"higher_is_better": true, "coefficient": 0.0, "description": "WinoGrande validation accuracy, partial scoring (diagnostic)."},
+        "arc_challenge_acc_norm": {"higher_is_better": true, "coefficient": 0.0, "description": "ARC-Challenge test length-normalized accuracy (diagnostic)."},
+        "arc_easy_acc_norm": {"higher_is_better": true, "coefficient": 0.0, "description": "ARC-Easy test length-normalized accuracy (diagnostic)."},
+        "piqa_acc_norm": {"higher_is_better": true, "coefficient": 0.0, "description": "PIQA validation length-normalized accuracy (diagnostic)."},
+        "gsm8k_strict_match": {"higher_is_better": true, "coefficient": 0.0, "description": "GSM8K test 5-shot greedy strict-match accuracy (diagnostic)."},
+        "param_count_m": {"higher_is_better": false, "coefficient": 0.0, "description": "Parameters of the submitted checkpoint in millions, counted from its weights; must not exceed 311.449472 (constraint, enforced as pass/fail)."},
+        "pruning_ratio_pct": {"higher_is_better": true, "coefficient": 0.0, "description": "Percentage of the dense model's 494,032,768 parameters removed (constraint, at least 36.96%)."},
+        "vocab_size": {"higher_is_better": false, "coefficient": 0.0, "description": "Rows of the submitted embedding matrix (structural record)."},
+        "intermediate_size": {"higher_is_better": false, "coefficient": 0.0, "description": "FFN intermediate width of the submitted checkpoint (structural record)."}
       },
       "results": {
         "dense_qwen25_05b": {
           "type": "baseline",
-          "downstream_avg": 52.7166666667,
-          "downstream_retention_pct": 100.0,
-          "param_count_m": 494,
-          "pruning_ratio_pct": 0.0,
-          "vocab_size": 151936,
-          "intermediate_size": 4864
+          "mmlu_acc": 47.3, "hellaswag_acc_norm": 52.2, "winogrande_acc": 56.4, "arc_challenge_acc_norm": 32.3,
+          "arc_easy_acc_norm": 58.2, "piqa_acc_norm": 69.9, "gsm8k_strict_match": 34.9,
+          "downstream_avg": 50.2, "downstream_retention_pct": 100.0, "hard_task_avg": 41.1,
+          "param_count_m": 494, "pruning_ratio_pct": 0.0, "vocab_size": 151936, "intermediate_size": 4864
+        },
+        "random_guessing": {
+          "type": "baseline",
+          "mmlu_acc": 25.0, "hellaswag_acc_norm": 25.0, "winogrande_acc": 50.0, "arc_challenge_acc_norm": 25.0,
+          "arc_easy_acc_norm": 25.0, "piqa_acc_norm": 50.0, "gsm8k_strict_match": 0.0,
+          "downstream_avg": 28.6, "downstream_retention_pct": 57.0, "hard_task_avg": 12.5
+        },
+        "shortgpt_qwen25_05b_35pct": {
+          "type": "baseline",
+          "mmlu_acc": 24.3, "hellaswag_acc_norm": 27.8, "winogrande_acc": 50.1, "arc_challenge_acc_norm": 25.7,
+          "arc_easy_acc_norm": 26.2, "piqa_acc_norm": 51.8, "gsm8k_strict_match": 0.0,
+          "downstream_avg": 29.4, "downstream_retention_pct": 58.7, "hard_task_avg": 12.15,
+          "param_count_m": 315.1, "pruning_ratio_pct": 36.23, "vocab_size": 151936, "intermediate_size": 4864
+        },
+        "act2_fullvocab_qwen25_05b_35pct": {
+          "type": "baseline",
+          "downstream_avg": 31.6, "downstream_retention_pct": 63.0,
+          "pruning_ratio_pct": 36.84, "vocab_size": 151936, "intermediate_size": 2048
         },
         "compact_qwen25_05b_35pct": {
           "type": "proposed",
-          "downstream_avg": 41.1166666667,
-          "downstream_retention_pct": 78.0,
-          "param_count_m": 311,
-          "pruning_ratio_pct": 37.04,
-          "vocab_size": 49536,
-          "intermediate_size": 3456
+          "mmlu_acc": 25.5, "hellaswag_acc_norm": 40.0, "winogrande_acc": 53.8, "arc_challenge_acc_norm": 25.2,
+          "arc_easy_acc_norm": 40.0, "piqa_acc_norm": 62.2, "gsm8k_strict_match": 0.5,
+          "downstream_avg": 35.3, "downstream_retention_pct": 70.4, "hard_task_avg": 13.0,
+          "param_count_m": 311, "pruning_ratio_pct": 37.04, "vocab_size": 49536, "intermediate_size": 3456
         }
       }
     }

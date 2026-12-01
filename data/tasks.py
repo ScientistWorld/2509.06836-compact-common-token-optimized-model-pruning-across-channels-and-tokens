@@ -1,141 +1,94 @@
+"""Method-visible data for the Qwen2.5-0.5B compression gym.
+
+Everything here is fetched by ``scripts/download.sh`` into ``data/downloads``:
+
+* ``DENSE_MODEL_DIR`` - the dense Qwen/Qwen2.5-0.5B checkpoint (starting point).
+* public C4 text (``en.noblocklist`` shard 0) for calibration or recovery data.
+* development examples from the official *training* splits of the evaluation
+  benchmarks (``benchmarks_train``), which ``eval/train`` scores.  They are for
+  measuring a method during development, not for fitting the model (see
+  ``scoring/CONSTRAINTS.md``).
+
+The held-out test examples are not part of ``data/``.
+"""
 from __future__ import annotations
 
+import gzip
 import json
-import zipfile
-from dataclasses import dataclass
+import random
 from pathlib import Path
-from typing import Iterable
+from typing import Iterator
 
-import pyarrow.parquet as pq
-
-
-DATA_ROOT = Path(__file__).resolve().parents[1] / "data"
+DATA_ROOT = Path(__file__).resolve().parent
 DOWNLOADS = DATA_ROOT / "downloads"
+DENSE_MODEL_DIR = DOWNLOADS / "models" / "Qwen2.5-0.5B"
+C4_GZ = DOWNLOADS / "calibration" / "c4-train.00000-of-01024.json.gz"
+C4_HEAD_JSONL = DOWNLOADS / "calibration" / "c4-train.00000-of-01024.jsonl"
+TRAIN_BENCHMARKS = DOWNLOADS / "benchmarks_train"
 
 
-@dataclass
-class MultipleChoiceExample:
-    task: str
-    example_id: str
-    prompt: str
-    choices: list[str]
-    answer_index: int
+def iter_c4_documents(offset: int = 0) -> Iterator[str]:
+    """Non-empty C4 documents of the shard, in file order, starting at ``offset``."""
+    with gzip.open(C4_GZ, "rt", encoding="utf-8") as f:
+        for i, line in enumerate(f):
+            if i < offset:
+                continue
+            text = str(json.loads(line).get("text", "")).strip()
+            if text:
+                yield text
 
 
-def _read_parquet(path: Path) -> list[dict]:
-    table = pq.read_table(path)
-    return table.to_pylist()
+def load_calibration_texts(max_samples: int = 256, seed: int | None = None, pool: int = 20000) -> list[str]:
+    """Calibration documents.
 
-
-def _limit(rows: Iterable[dict], max_examples: int | None) -> Iterable[dict]:
-    for i, row in enumerate(rows):
-        if max_examples is not None and i >= max_examples:
-            break
-        yield row
-
-
-def load_hellaswag(max_examples: int | None = None) -> list[MultipleChoiceExample]:
-    path = DOWNLOADS / "benchmarks" / "hellaswag" / "validation.parquet"
-    out = []
-    for i, row in enumerate(_limit(_read_parquet(path), max_examples)):
-        ctx = row.get("ctx") or (row.get("ctx_a", "") + " " + row.get("ctx_b", "")).strip()
-        endings = [str(x) for x in row["endings"]]
-        out.append(MultipleChoiceExample("hellaswag", str(row.get("ind", i)), ctx, endings, int(row["label"])))
-    return out
-
-
-def load_arc_easy(max_examples: int | None = None) -> list[MultipleChoiceExample]:
-    path = DOWNLOADS / "benchmarks" / "arc_easy" / "validation.parquet"
-    out = []
-    for i, row in enumerate(_limit(_read_parquet(path), max_examples)):
-        labels = list(row["choices"]["label"])
-        texts = [str(x) for x in row["choices"]["text"]]
-        answer = str(row["answerKey"])
-        if answer not in labels:
-            continue
-        prompt = "Question: " + str(row["question"]) + "\nAnswer:"
-        out.append(MultipleChoiceExample("arc_easy", str(row.get("id", i)), prompt, texts, labels.index(answer)))
-    return out
-
-
-def load_arc_challenge(max_examples: int | None = None) -> list[MultipleChoiceExample]:
-    path = DOWNLOADS / "benchmarks" / "arc_challenge" / "validation.parquet"
-    out = []
-    for i, row in enumerate(_limit(_read_parquet(path), max_examples)):
-        labels = list(row["choices"]["label"])
-        texts = [str(x) for x in row["choices"]["text"]]
-        answer = str(row["answerKey"])
-        if answer not in labels:
-            continue
-        prompt = "Question: " + str(row["question"]) + "\nAnswer:"
-        out.append(MultipleChoiceExample("arc_challenge", str(row.get("id", i)), prompt, texts, labels.index(answer)))
-    return out
-
-
-def load_winogrande(max_examples: int | None = None) -> list[MultipleChoiceExample]:
-    path = DOWNLOADS / "benchmarks" / "winogrande" / "validation.parquet"
-    out = []
-    for i, row in enumerate(_limit(_read_parquet(path), max_examples)):
-        sentence = str(row["sentence"])
-        before, after = sentence.split("_", 1)
-        choices = [before + str(row["option1"]) + after, before + str(row["option2"]) + after]
-        out.append(MultipleChoiceExample("winogrande", str(row.get("qID", i)), "", choices, int(row["answer"]) - 1))
-    return out
-
-
-def load_piqa(max_examples: int | None = None) -> list[MultipleChoiceExample]:
-    zip_path = DOWNLOADS / "benchmarks" / "piqa" / "physicaliqa-train-dev.zip"
-    out = []
-    with zipfile.ZipFile(zip_path) as zf:
-        rows = zf.read("physicaliqa-train-dev/dev.jsonl").decode("utf-8").splitlines()
-        labels = zf.read("physicaliqa-train-dev/dev-labels.lst").decode("utf-8").splitlines()
-    for i, (line, label) in enumerate(_limit(zip(rows, labels), max_examples)):
-        row = json.loads(line)
-        prompt = "Question: " + str(row["goal"]) + "\nAnswer:"
-        choices = [str(row["sol1"]), str(row["sol2"])]
-        out.append(MultipleChoiceExample("piqa", str(i), prompt, choices, int(label)))
-    return out
-
-
-def load_mmlu(max_examples: int | None = None) -> list[MultipleChoiceExample]:
-    path = DOWNLOADS / "benchmarks" / "mmlu_all" / "test.parquet"
-    out = []
-    labels = ["A", "B", "C", "D"]
-    for i, row in enumerate(_limit(_read_parquet(path), max_examples)):
-        choices = [str(x) for x in row["choices"]]
-        prompt = "Question: " + str(row["question"]) + "\nAnswer:"
-        answer = row["answer"]
-        answer_idx = int(answer) if isinstance(answer, int) else labels.index(str(answer))
-        out.append(MultipleChoiceExample("mmlu", str(i), prompt, choices, answer_idx))
-    return out
-
-
-TASK_LOADERS = {
-    "hellaswag": load_hellaswag,
-    "arc_challenge": load_arc_challenge,
-    "arc_easy": load_arc_easy,
-    "piqa": load_piqa,
-    "winogrande": load_winogrande,
-    "mmlu": load_mmlu,
-}
-
-
-def load_tasks(tasks: list[str], max_examples: int | None = None) -> list[MultipleChoiceExample]:
-    examples: list[MultipleChoiceExample] = []
-    for task in tasks:
-        examples.extend(TASK_LOADERS[task](max_examples=max_examples))
-    return examples
-
-
-def load_calibration_texts(max_samples: int = 64) -> list[str]:
-    c4_path = DOWNLOADS / "calibration" / "c4-train.00000-of-01024.jsonl"
-    texts: list[str] = []
-    with c4_path.open("r", encoding="utf-8") as f:
-        for line in f:
+    ``seed=None``: the first ``max_samples`` documents of the shard (the reference
+    setting).  An integer seed samples ``max_samples`` documents from the first
+    ``pool`` documents instead.
+    """
+    if seed is None:
+        texts: list[str] = []
+        source = C4_HEAD_JSONL if C4_HEAD_JSONL.exists() else None
+        if source is not None:
+            with source.open("r", encoding="utf-8") as f:
+                for line in f:
+                    text = str(json.loads(line).get("text", "")).strip()
+                    if text:
+                        texts.append(text)
+                    if len(texts) >= max_samples:
+                        return texts
+        texts = []
+        for text in iter_c4_documents():
+            texts.append(text)
             if len(texts) >= max_samples:
                 break
-            row = json.loads(line)
-            text = str(row.get("text", "")).strip()
-            if text:
-                texts.append(text)
-    return texts
+        return texts
+    docs = []
+    for text in iter_c4_documents():
+        docs.append(text)
+        if len(docs) >= pool:
+            break
+    return random.Random(seed).sample(docs, max_samples)
+
+
+def _parquet_rows(path: Path) -> list[dict]:
+    import pyarrow.parquet as pq
+
+    return pq.read_table(path).to_pylist()
+
+
+def load_dev_rows(task: str) -> list[dict]:
+    """Raw rows of a benchmark's development (training) split."""
+    root = TRAIN_BENCHMARKS / task
+    if task == "piqa":
+        rows = [json.loads(x) for x in (root / "train.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        labels = [x.strip() for x in (root / "train-labels.lst").read_text(encoding="utf-8").splitlines() if x.strip()]
+        return [dict(row, label=int(lab)) for row, lab in zip(rows, labels)]
+    files = {
+        "mmlu": "validation.parquet",
+        "hellaswag": "train.parquet",
+        "winogrande": "train.parquet",
+        "arc_challenge": "train.parquet",
+        "arc_easy": "train.parquet",
+        "gsm8k": "train.parquet",
+    }
+    return _parquet_rows(root / files[task])

@@ -1,59 +1,43 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Estimated download size: ~1.2 GB for Qwen2.5-0.5B plus ~505 MB of benchmark
-# and calibration shards. Disk usage after extraction is ~2.1 GB.
+# Estimated download size: ~1.0 GB for Qwen2.5-0.5B, ~400 MB for one public C4
+# shard, ~130 MB of benchmark files. Disk usage after download: ~1.6 GB.
+#
+# Method-visible files go to data/downloads/ (dense model, C4 text, and the
+# official TRAINING splits of the benchmarks used for development scoring).
+# The held-out TEST splits go only to eval/test/downloads/ and are read only by
+# the hidden-test evaluator.  Every fetch is idempotent.
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
-MODEL_DIR="data/downloads/models/Qwen2.5-0.5B"
-BENCH_DIR="data/downloads/benchmarks"
-CALIB_DIR="data/downloads/calibration"
-mkdir -p "$MODEL_DIR" "$BENCH_DIR/hellaswag" "$BENCH_DIR/arc_challenge" "$BENCH_DIR/arc_easy" "$BENCH_DIR/piqa" "$BENCH_DIR/winogrande" "$BENCH_DIR/mmlu_all" "$CALIB_DIR"
+PY="$(command -v python3 || command -v python)"
 
-hf_get() {
-  local repo_type="$1"
-  local repo="$2"
-  local file="$3"
-  local out="$4"
-  if [ ! -e "$out" ]; then
+MODEL_DIR="data/downloads/models/Qwen2.5-0.5B"
+CALIB_DIR="data/downloads/calibration"
+TRAIN_DIR="data/downloads/benchmarks_train"
+TEST_DIR="eval/test/downloads"
+HF="https://huggingface.co"
+
+fetch() {
+  local url="$1" out="$2"
+  if [ ! -s "$out" ]; then
     mkdir -p "$(dirname "$out")"
-    if [ -n "$repo_type" ]; then
-      curl -L --fail "https://huggingface.co/${repo_type}/${repo}/resolve/main/${file}" -o "$out"
-    else
-      curl -L --fail "https://huggingface.co/${repo}/resolve/main/${file}" -o "$out"
-    fi
+    curl -L --fail --retry 3 "$url" -o "$out.part"
+    mv "$out.part" "$out"
   fi
 }
 
-model_get() {
-  local file="$1"
-  hf_get "" "Qwen/Qwen2.5-0.5B" "$file" "$MODEL_DIR/$file"
-}
+# Dense starting model.
+for f in config.json generation_config.json merges.txt model.safetensors tokenizer.json tokenizer_config.json vocab.json; do
+  fetch "$HF/Qwen/Qwen2.5-0.5B/resolve/main/$f" "$MODEL_DIR/$f"
+done
 
-model_get config.json
-model_get generation_config.json
-model_get merges.txt
-model_get model.safetensors
-model_get tokenizer.json
-model_get tokenizer_config.json
-model_get vocab.json
-
-hf_get "datasets" "Rowan/hellaswag" "data/validation-00000-of-00001.parquet" "$BENCH_DIR/hellaswag/validation.parquet"
-hf_get "datasets" "allenai/ai2_arc" "ARC-Challenge/validation-00000-of-00001.parquet" "$BENCH_DIR/arc_challenge/validation.parquet"
-hf_get "datasets" "allenai/ai2_arc" "ARC-Easy/validation-00000-of-00001.parquet" "$BENCH_DIR/arc_easy/validation.parquet"
-hf_get "datasets" "winogrande" "winogrande_xl/validation-00000-of-00001.parquet" "$BENCH_DIR/winogrande/validation.parquet"
-hf_get "datasets" "cais/mmlu" "all/test-00000-of-00001.parquet" "$BENCH_DIR/mmlu_all/test.parquet"
-
-if [ ! -e "$BENCH_DIR/piqa/physicaliqa-train-dev.zip" ]; then
-  curl -L --fail "https://storage.googleapis.com/ai2-mosaic/public/physicaliqa/physicaliqa-train-dev.zip" -o "$BENCH_DIR/piqa/physicaliqa-train-dev.zip"
-fi
-
-if [ ! -e "$CALIB_DIR/c4-train.00000-of-01024.jsonl" ]; then
-  tmp="$CALIB_DIR/c4-train.00000-of-01024.json.gz"
-  hf_get "datasets" "allenai/c4" "en.noblocklist/c4-train.00000-of-01024.json.gz" "$tmp"
-  python - "$tmp" "$CALIB_DIR/c4-train.00000-of-01024.jsonl" <<'PY'
+# Public C4 text (calibration / optional recovery data) and a small head extract.
+fetch "$HF/datasets/allenai/c4/resolve/main/en.noblocklist/c4-train.00000-of-01024.json.gz" "$CALIB_DIR/c4-train.00000-of-01024.json.gz"
+if [ ! -s "$CALIB_DIR/c4-train.00000-of-01024.jsonl" ]; then
+  "$PY" - "$CALIB_DIR/c4-train.00000-of-01024.json.gz" "$CALIB_DIR/c4-train.00000-of-01024.jsonl" <<'PY'
 import gzip
 import sys
 
@@ -65,3 +49,37 @@ with gzip.open(src, "rt", encoding="utf-8") as f, open(dst, "w", encoding="utf-8
         out.write(line)
 PY
 fi
+
+# Development (training) splits -> data/downloads/benchmarks_train
+fetch "$HF/datasets/cais/mmlu/resolve/main/all/validation-00000-of-00001.parquet" "$TRAIN_DIR/mmlu/validation.parquet"
+fetch "$HF/datasets/Rowan/hellaswag/resolve/main/data/train-00000-of-00001.parquet" "$TRAIN_DIR/hellaswag/train.parquet"
+fetch "$HF/datasets/allenai/winogrande/resolve/main/winogrande_xl/train-00000-of-00001.parquet" "$TRAIN_DIR/winogrande/train.parquet"
+fetch "$HF/datasets/allenai/ai2_arc/resolve/main/ARC-Challenge/train-00000-of-00001.parquet" "$TRAIN_DIR/arc_challenge/train.parquet"
+fetch "$HF/datasets/allenai/ai2_arc/resolve/main/ARC-Easy/train-00000-of-00001.parquet" "$TRAIN_DIR/arc_easy/train.parquet"
+fetch "$HF/datasets/openai/gsm8k/resolve/main/main/train-00000-of-00001.parquet" "$TRAIN_DIR/gsm8k/train.parquet"
+
+# Held-out test splits (the paper's evaluation splits) -> eval/test/downloads
+fetch "$HF/datasets/cais/mmlu/resolve/main/all/test-00000-of-00001.parquet" "$TEST_DIR/mmlu/test.parquet"
+fetch "$HF/datasets/Rowan/hellaswag/resolve/main/data/validation-00000-of-00001.parquet" "$TEST_DIR/hellaswag/validation.parquet"
+fetch "$HF/datasets/allenai/winogrande/resolve/main/winogrande_xl/validation-00000-of-00001.parquet" "$TEST_DIR/winogrande/validation.parquet"
+fetch "$HF/datasets/allenai/ai2_arc/resolve/main/ARC-Challenge/test-00000-of-00001.parquet" "$TEST_DIR/arc_challenge/test.parquet"
+fetch "$HF/datasets/allenai/ai2_arc/resolve/main/ARC-Easy/test-00000-of-00001.parquet" "$TEST_DIR/arc_easy/test.parquet"
+fetch "$HF/datasets/openai/gsm8k/resolve/main/main/test-00000-of-00001.parquet" "$TEST_DIR/gsm8k/test.parquet"
+
+# PIQA ships train+dev in one archive: dev stays with the test side, the
+# training split is extracted for development scoring.
+fetch "https://storage.googleapis.com/ai2-mosaic/public/physicaliqa/physicaliqa-train-dev.zip" "$TEST_DIR/piqa/physicaliqa-train-dev.zip"
+if [ ! -s "$TRAIN_DIR/piqa/train-labels.lst" ]; then
+  mkdir -p "$TRAIN_DIR/piqa"
+  "$PY" - "$TEST_DIR/piqa/physicaliqa-train-dev.zip" "$TRAIN_DIR/piqa" <<'PY'
+import sys
+import zipfile
+from pathlib import Path
+
+src, dst = sys.argv[1], Path(sys.argv[2])
+with zipfile.ZipFile(src) as zf:
+    (dst / "train.jsonl").write_bytes(zf.read("physicaliqa-train-dev/train.jsonl"))
+    (dst / "train-labels.lst").write_bytes(zf.read("physicaliqa-train-dev/train-labels.lst"))
+PY
+fi
+echo "download complete"
