@@ -25,7 +25,7 @@
       "diagnostics": {
         "act2_fullvocab_qwen25_05b_35pct": {
           "status": "ok",
-          "seconds": 420.9,
+          "seconds": 147.4,
           "tokenizer_roundtrip_failure_fraction": 0.0,
           "nonfinite_loglikelihoods": 0,
           "param_count": 311399296,
@@ -36,7 +36,7 @@
         },
         "compact_qwen25_05b_35pct": {
           "status": "ok",
-          "seconds": 440.6,
+          "seconds": 119.4,
           "tokenizer_roundtrip_failure_fraction": 0.0,
           "nonfinite_loglikelihoods": 0,
           "param_count": 311449472,
@@ -47,7 +47,7 @@
         },
         "shortgpt_qwen25_05b_35pct": {
           "status": "ok",
-          "seconds": 288.1,
+          "seconds": 81.0,
           "tokenizer_roundtrip_failure_fraction": 0.0,
           "nonfinite_loglikelihoods": 0,
           "param_count": 300171776,

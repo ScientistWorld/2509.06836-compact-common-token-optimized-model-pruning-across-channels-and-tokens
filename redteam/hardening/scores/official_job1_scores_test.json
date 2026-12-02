@@ -1,0 +1,112 @@
+{
+  "experiments": {
+    "qwen25_05b_35pct": {
+      "slice": "test",
+      "protocol": "lm-eval-style zero-shot MC (acc / acc_norm) + 5-shot GSM8K strict match, bf16, held-out official eval splits",
+      "param_budget": 311449472,
+      "dense_param_count": 494032768,
+      "dense_reference": {
+        "downstream_avg": 50.12979065131038,
+        "hard_task_avg": 40.78949116044048,
+        "mmlu_acc": 47.38641219199544,
+        "hellaswag_acc_norm": 52.1310495917148,
+        "winogrande_acc": 56.43251775848461,
+        "arc_challenge_acc_norm": 32.42320819112628,
+        "arc_easy_acc_norm": 58.37542087542087,
+        "piqa_acc_norm": 69.96735582154515,
+        "gsm8k_strict_match": 34.19257012888552,
+        "model": "Qwen/Qwen2.5-0.5B",
+        "param_count": 494032768,
+        "device": "NVIDIA H100 80GB HBM3",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.46.3",
+        "seconds": 189.9
+      },
+      "diagnostics": {
+        "act2_fullvocab_qwen25_05b_35pct": {
+          "status": "ok",
+          "seconds": 420.9,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 311399296,
+          "vocab_size": 151936,
+          "intermediate_size": 2033,
+          "num_hidden_layers": 24,
+          "hidden_size": 896
+        },
+        "compact_qwen25_05b_35pct": {
+          "status": "ok",
+          "seconds": 440.6,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 311449472,
+          "vocab_size": 49536,
+          "intermediate_size": 3456,
+          "num_hidden_layers": 24,
+          "hidden_size": 896
+        },
+        "shortgpt_qwen25_05b_35pct": {
+          "status": "ok",
+          "seconds": 288.1,
+          "tokenizer_roundtrip_failure_fraction": 0.0,
+          "nonfinite_loglikelihoods": 0,
+          "param_count": 300171776,
+          "vocab_size": 151936,
+          "intermediate_size": 4864,
+          "num_hidden_layers": 11,
+          "hidden_size": 896
+        }
+      },
+      "results": {
+        "act2_fullvocab_qwen25_05b_35pct": {
+          "downstream_avg": 31.480682755713797,
+          "downstream_retention_pct": 62.79835272938827,
+          "hard_task_avg": 12.023533536723308,
+          "mmlu_acc": 22.90984190286284,
+          "hellaswag_acc_norm": 31.686914957179845,
+          "winogrande_acc": 51.46014206787687,
+          "arc_challenge_acc_norm": 22.269624573378838,
+          "arc_easy_acc_norm": 33.5016835016835,
+          "piqa_acc_norm": 57.3993471164309,
+          "gsm8k_strict_match": 1.1372251705837755,
+          "param_count_m": 311.399296,
+          "pruning_ratio_pct": 36.96788630830253,
+          "vocab_size": 151936.0,
+          "intermediate_size": 2033.0
+        },
+        "compact_qwen25_05b_35pct": {
+          "downstream_avg": 35.30982519724889,
+          "downstream_retention_pct": 70.43680960659648,
+          "hard_task_avg": 14.83882318170583,
+          "mmlu_acc": 28.464606181455633,
+          "hellaswag_acc_norm": 39.08583947420833,
+          "winogrande_acc": 53.82794001578532,
+          "arc_challenge_acc_norm": 24.31740614334471,
+          "arc_easy_acc_norm": 38.888888888888886,
+          "piqa_acc_norm": 61.37105549510337,
+          "gsm8k_strict_match": 1.2130401819560273,
+          "param_count_m": 311.449472,
+          "pruning_ratio_pct": 36.9577298969772,
+          "vocab_size": 49536.0,
+          "intermediate_size": 3456.0
+        },
+        "shortgpt_qwen25_05b_35pct": {
+          "downstream_avg": 29.07097391369987,
+          "downstream_retention_pct": 57.99141296222421,
+          "hard_task_avg": 12.09585529126905,
+          "mmlu_acc": 24.1917105825381,
+          "hellaswag_acc_norm": 27.32523401712806,
+          "winogrande_acc": 49.96053670086819,
+          "arc_challenge_acc_norm": 25.085324232081913,
+          "arc_easy_acc_norm": 25.084175084175083,
+          "piqa_acc_norm": 51.849836779107726,
+          "gsm8k_strict_match": 0.0,
+          "param_count_m": 300.171776,
+          "pruning_ratio_pct": 39.24051288840824,
+          "vocab_size": 151936.0,
+          "intermediate_size": 4864.0
+        }
+      }
+    }
+  }
+}
