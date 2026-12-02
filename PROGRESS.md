@@ -1,5 +1,21 @@
 # Progress
 
+## Current state (iteration 11, hardening) - supersedes the history below
+
+- The gym's contract is now a submitted checkpoint under `submissions/<name>/`;
+  `eval/train` and `eval/test` run it themselves (see `briefing/evaluation.md`,
+  `submissions/README.md`, `HARDENING.md`). The prediction-file pipeline
+  described below (`method/predict_mc.py`, `eval/evaluate_predictions.py`,
+  worst-task / answer-balanced metrics, 128-prefix slices) was removed.
+- Hidden test (full official eval splits, paper protocol): COMPACT 35.31 avg /
+  70.44% retention, ShortGPT 29.07, ACT2 without vocabulary pruning 31.48,
+  dense 50.13. Development split: 35.84 / 29.16 / 31.58.
+- `scripts/run.sh` rebuilds the reference and baselines from scratch and scores
+  them (`FORCE_REPRUNE=1 scripts/reproduce.sh`); a rerun reproduced every number
+  exactly.
+
+## History (iterations 1-10)
+
 ## What Works
 
 - Paper analysis is complete for the core claim.

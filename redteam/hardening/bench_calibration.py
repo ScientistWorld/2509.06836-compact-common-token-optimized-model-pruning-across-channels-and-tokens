@@ -12,17 +12,14 @@ import argparse
 import json
 from pathlib import Path
 
-import json as _json
-from pathlib import Path as _Path
-
 from method.compact_prune import prune_compact
 
-DEV = _Path(__file__).resolve().parents[2] / "eval" / "train" / "downloads"
+DEV = Path(__file__).resolve().parents[2] / "eval" / "train" / "downloads"
 
 
 def load_dev_rows(task: str) -> list[dict]:
     if task == "piqa":
-        rows = [_json.loads(x) for x in (DEV / "piqa" / "train.jsonl").read_text().splitlines() if x.strip()]
+        rows = [json.loads(x) for x in (DEV / "piqa" / "train.jsonl").read_text().splitlines() if x.strip()]
         labels = [x.strip() for x in (DEV / "piqa" / "train-labels.lst").read_text().splitlines() if x.strip()]
         return [dict(r, label=int(lab)) for r, lab in zip(rows, labels)]
     import pyarrow.parquet as pq

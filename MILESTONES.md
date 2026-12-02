@@ -55,5 +55,9 @@
 - Removed the unscored secondary target from the final scoring contract and kept the validated six-task core-plus benchmark as the gym surface.
 - Rechecked that the current milestone remains `core_claim_plus`.
 
+### [2026-12-02] - core_claim_plus (iteration 11, hardening)
+- Rebuilt the gym so the evaluator runs each submitted checkpoint itself on the paper's full evaluation splits with the paper's protocol (7 benchmarks incl. GSM8K); hard parameter budget and standard-architecture gate; frozen dense comparator. See HARDENING.md.
+- COMPACT (FP32 importance) reproduces the paper's Qwen2.5-0.5B ~35% row: 35.31 avg / 70.44% retention (paper 35.3 / 70.4); ShortGPT 29.07 (paper 29.4); ACT2 without vocabulary pruning 31.48 (paper 31.6); dense 50.13 (paper 50.2). Recovery distillation raises COMPACT by +3.62 (8000 steps), in the direction of Table 7. The Figure 2 common-act2 > act2 ablation is not reproduced (+0.44 for plain act2).
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

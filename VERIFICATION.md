@@ -49,3 +49,8 @@ paper's numbers as an objective.
 - Confidence: high
 - Key limitation: GSM8K generation, retokenization, and ablation claims are not
   included in the final scored benchmark.
+
+## Superseded (iteration 11)
+
+The workspace described above was rebuilt during hardening; see `HARDENING.md`
+for the current evaluation design, verification runs and results.

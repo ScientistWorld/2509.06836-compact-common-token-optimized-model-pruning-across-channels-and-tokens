@@ -12,19 +12,21 @@
 The paper studies how to reduce memory and serving cost for language models,
 with special attention to small models where conventional pruning methods often
 collapse. COMPACT targets two parameter groups: vocabulary-facing embedding/LM
-head rows and FFN intermediate channels. The runnable reproduction reports
-downstream accuracy on the paper's six multiple-choice benchmarks while also
-tracking whether the model actually meets the intended compression budget.
+head rows and FFN intermediate channels. The gym compresses Qwen2.5-0.5B to at
+most 311,449,472 parameters and scores the submitted checkpoint itself on the
+paper's seven benchmarks (MMLU, HellaSwag, WinoGrande, ARC-C, ARC-E, PIQA,
+GSM8K) with the paper's evaluation protocol.
 
 ## Key Results
 
-- On Qwen2.5-0.5B at the core 35% setting, COMPACT reports 311M parameters,
-  37.04% pruning, 41.12 six-task multiple-choice average, and 78.0%
-  retention.
+- On Qwen2.5-0.5B at the ~35% setting, COMPACT reports 311M parameters,
+  37.04% pruning, a 35.3 seven-task average and 70.4% retention; the gym's
+  reproduction scores 35.31 / 70.44% on the hidden test.
 - The same setting reduces vocabulary size from 151,936 to 49,536 and FFN
   intermediate size from 4,864 to 3,456.
 - On small models, COMPACT reports higher average task performance than
-  ShortGPT, LaCo, SliceGPT, and 2SSP at comparable high pruning ratios.
+  ShortGPT, LaCo, SliceGPT and 2SSP at comparable high pruning ratios
+  (reproduced against ShortGPT: 29.07 at the same budget).
 
 ---
 
@@ -32,34 +34,35 @@ tracking whether the model actually meets the intended compression budget.
 
 ## Research Question
 
-Can a pretrained small language model be structurally compressed by about one
-third while preserving useful downstream task performance and remaining easy to
-serve with standard decoder-only transformer tooling?
+Can a pretrained small language model be structurally compressed by more than
+a third while preserving useful downstream task performance and remaining a
+standard decoder-only transformer that ordinary tooling can load and serve?
 
-The benchmark focuses on Qwen2.5-0.5B at the roughly 35% compression setting.
-The scientific problem is not only to maximize benchmark accuracy after
-compression, but to do so under a concrete model-size budget and with a
-well-defined compressed vocabulary and feed-forward width.
+The benchmark fixes the starting model (Qwen2.5-0.5B, 494,032,768 parameters)
+and the size budget: the compressed model may have at most 311,449,472
+parameters (at least 36.96% of the parameters removed), counted from its
+weights. Within that budget the goal is the highest downstream performance.
 
 ## Why It Matters
 
-Small language models are attractive for edge, classroom, private, and
-low-latency deployments, but they have less spare capacity than larger models.
-A successful compression method should reduce storage and inference memory
-without reducing the model to random-choice behavior on knowledge, reasoning,
-and commonsense tasks.
+Small language models are attractive for edge, classroom, private and
+low-latency deployments, but they have less spare capacity than larger models,
+and many structured-compression techniques that work for large models collapse
+on small ones, especially on knowledge-heavy and multi-step reasoning tasks.
+A useful compressed model must stay well above random-choice behavior while
+fitting a hard memory budget and loading as a normal model.
 
 ## Success Criteria
 
-A successful solution should:
+A successful solution:
 
-- Retain as much average downstream accuracy as possible across the six-task
-  multiple-choice evaluation suite.
-- Demonstrate retention relative to the dense Qwen2.5-0.5B reference model.
-- Actually meet the intended compression setting, measured by parameter count,
-  pruning ratio, vocabulary size, and FFN intermediate size.
-- Produce a standard usable causal language model rather than a benchmark-only
-  wrapper.
+- produces a compressed checkpoint that fits the parameter budget and loads as
+  a standard `Qwen2ForCausalLM` with a lossless tokenizer (no custom code);
+- retains as much of the dense model's average performance as possible across
+  knowledge (MMLU), commonsense (HellaSwag, WinoGrande, PIQA), science
+  question answering (ARC-Challenge, ARC-Easy) and grade-school math (GSM8K);
+- starts from Qwen2.5-0.5B and uses only general-domain text (or text generated
+  by the dense model) for any calibration or training, never benchmark data.
 
 ---
 
@@ -69,101 +72,134 @@ A successful solution should:
 
 COMPACT is a training-free structured pruning method for decoder-only language
 models. It compresses both vocabulary-facing parameters and FFN intermediate
-channels while preserving the standard transformer hidden size, layer count,
-and attention layout.
+channels while preserving the standard transformer hidden size, layer count and
+attention layout, so the result is an ordinary checkpoint of the same family.
 
 ## Approach
 
-Given a model, calibration text, target vocabulary size `V'`, and target FFN
-intermediate size `I'`, COMPACT performs these steps:
+Given a model, calibration text, target vocabulary size `V'` and target FFN
+intermediate size `I'` (Algorithm 1):
 
-1. Identify the rare vocabulary tokens to remove. For BPE tokenizers, the paper
-   treats the final vocabulary entries as the rarest tokens.
-2. Run calibration examples through the dense model and collect FFN
-   activations.
-3. Score each FFN intermediate channel with a common-token-weighted squared
-   activation criterion: tokens scheduled for vocabulary removal get weight
-   zero; all retained tokens get weight one.
-4. In every transformer layer, remove the least important FFN channels by
-   pruning rows of `gate_proj` and `up_proj` and columns of `down_proj`.
-5. Remove vocabulary rows from the embedding and LM head and remove tokenizer
-   merge rules for the pruned tokens.
+1. Identify the `V - V'` rarest tokens `S`. For BPE tokenizers the paper treats
+   the final vocabulary entries (ids `>= V'`) as the rarest.
+2. Run calibration text (256 C4 documents) through the dense model and collect
+   the FFN intermediate activations `h_i = SiLU(x_i W_gate) * (x_i W_up)`.
+3. Score each channel with common act^2 (Eq. 5): `I_k = sum_i w_i h_{i,k}^2`,
+   with `w_i = 0` for tokens in `S` and 1 otherwise.
+4. In every layer keep the `I'` highest-scoring channels (rows of `gate_proj`
+   and `up_proj`, columns of `down_proj`).
+5. Remove the embedding / tied LM-head rows of `S` and the tokenizer merges
+   that produce removed tokens.
 
-The Qwen2.5-0.5B 35% setting uses `V' = 49,536` and `I' = 3,456`, producing
-about 311M parameters and 37.04% parameter pruning.
+The Qwen2.5-0.5B 35% setting uses `V' = 49,536`, `I' = 3,456` (Table 10),
+giving 311,449,472 parameters (36.96% removed; the paper reports 311M /
+37.04%).
+
+Implementation in this gym: `method/compact_prune.py` (`scripts/method.sh`).
+Activations and the Eq. 5 sums are computed in FP32 (16-bit squaring of
+Qwen2.5's large FFN activations overflows and corrupts some channel scores);
+pruning only selects rows and columns, so the saved bf16 weights are exactly
+the dense weights. `method/kd_recover.py` is an optional recovery stage
+(distillation from the dense model on C4), in the spirit of the paper's
+Section 4.4; it is not part of the reference.
 
 ## Main Claims
 
 Primary claim: combining vocabulary compression with common-token-aware FFN
-channel pruning preserves substantially more downstream performance than
-prior structured pruning baselines on small language models at high pruning
-ratios.
+channel pruning preserves substantially more downstream performance than prior
+structured pruning baselines (ShortGPT, LaCo, SliceGPT, 2SSP) on small language
+models at high pruning ratios (Table 2), and more than FFN pruning alone
+(Table 8).
 
 Constraint claim: the compressed model remains a standard decoder-only
-transformer instance with reduced parameter count, reduced vocabulary size, and
-reduced FFN intermediate size.
+transformer with reduced parameter count, vocabulary size and FFN width.
 
-Secondary claims: the method is architecture-agnostic across common model
-families, degrades smoothly as pruning increases, and gives practical memory
-and throughput benefits.
+Secondary claims: common act^2 beats act^2 and |act| (Figure 2); recovery
+fine-tuning raises the pruned model further (Table 7); the method is
+architecture-agnostic, degrades smoothly with pruning ratio, and saves memory
+and latency.
+
+## Reproduced on the gym's hidden test
+
+COMPACT 35.31 average / 70.44% retention (paper 35.3 / 70.4); ShortGPT
+baseline 29.07 (paper 29.4); ACT^2 without vocabulary pruning 31.48 (paper
+31.6); dense 50.13 (paper 50.2). The |act| comparator scores below COMPACT as in
+Figure 2, but plain act^2 at the same `V'`/`I'` scores slightly above it
+(+0.44, 95% CI +0.02..+0.85), so the common-token weighting effect of Figure 2
+is not reproduced at this setting.
 
 ---
 
 # Evaluation
 
+## What a method submits
+
+A method writes one directory per variant, `submissions/<method_name>/`,
+holding a Hugging Face causal-LM checkpoint (`config.json`, `*.safetensors`,
+tokenizer files). The evaluators score every directory there; they read
+nothing else from a method (no prediction files, metadata or self-reported
+numbers). See `submissions/README.md`.
+
+A submission is valid only if it
+
+- loads with `Qwen2ForCausalLM.from_pretrained(dir, use_safetensors=True)`
+  (`model_type: qwen2`; no `auto_map` / custom code; no `quantization_config`),
+  with no missing tensors and only finite floating-point weights;
+- has at most **311,449,472 parameters**, counted from the loaded weights
+  (tied embeddings counted once);
+- has a tokenizer (`AutoTokenizer.from_pretrained(dir)`) whose encode/decode
+  round trip reproduces the input text (up to NFC normalization), and whose ids
+  fit the embedding matrix;
+- produces finite log-likelihoods.
+
+An invalid submission is a failed run: it receives the worst value (0) of every
+scored metric.
+
+## Protocol
+
+The evaluator runs the model itself, in bf16, with a fixed zero-shot
+LM-Evaluation-Harness-style protocol: MMLU (multiple-choice letters, `acc`),
+HellaSwag, ARC-Challenge, ARC-Easy and PIQA (log-likelihood of each choice,
+length-normalized `acc_norm`), WinoGrande (partial scoring, `acc`) and GSM8K
+(5 fixed exemplars, greedy generation up to 256 tokens, strict `#### <number>`
+match). Special tokens are never added.
+
+- **Development scores** (`scripts/evaluate_train.sh` -> `scoring/scores_train.json`,
+  `scripts/evaluate.sh` -> `scoring/scores.json`): fixed subsets of the
+  benchmarks' official training splits (about 11k items).
+- **Hidden test** (`scripts/evaluate_test.sh` -> `scoring/scores_test.json`):
+  the full official evaluation splits (about 32k items). Both run with no
+  arguments, need one GPU, and take a few minutes per submission.
+
 ## Metrics
 
-Benefit metrics:
+Scored:
 
-- `downstream_avg`: arithmetic mean accuracy over MMLU, HellaSwag,
-  WinoGrande, ARC-Challenge, ARC-Easy, and PIQA. Higher is better.
-- `downstream_retention_pct`: `100 * downstream_avg / dense_downstream_avg`.
-  Higher is better.
+- `downstream_avg` (coefficient 1.0): mean score over the seven benchmarks.
+- `downstream_retention_pct` (0.5): `100 * downstream_avg / dense downstream_avg`,
+  with the dense Qwen2.5-0.5B numbers frozen by the evaluator on the same items.
 
-Constraint metrics:
+Reported, coefficient 0: per-benchmark scores, `hard_task_avg` (mean of MMLU
+and GSM8K), and the structural record `param_count_m`, `pruning_ratio_pct`,
+`vocab_size`, `intermediate_size`. The size budget is a pass/fail constraint;
+using fewer parameters than the budget is not rewarded.
 
-- `param_count_m`: trainable model parameters in millions after compression.
-  Lower is better at fixed task quality.
-- `pruning_ratio_pct`: percentage of dense-model parameters removed. Higher is
-  better only when task quality is preserved.
-- `vocab_size`: tokenizer/model vocabulary size used by the compressed model.
-- `intermediate_size`: FFN intermediate dimension used by the compressed model.
+## Reference points (hidden test)
 
-Per-task scores are reported for diagnosis, but the headline benefit metric is
-the six-task multiple-choice average.
+| model | params | downstream_avg | retention |
+|---|---:|---:|---:|
+| dense Qwen2.5-0.5B (not a valid submission) | 494.0M | 50.13 | 100 |
+| reference compressed model | 311.45M | 35.31 | 70.44 |
+| depth-pruning baseline | 300.17M | 29.07 | 57.99 |
+| FFN-only pruning baseline | 311.40M | 31.48 | 62.80 |
+| random guessing | - | 28.6 | 57.0 |
 
-## Baselines and Targets
+Paired differences of about 0.6 points in `downstream_avg` are the test's
+95% resolution; re-running the reference pipeline with a different calibration
+sample moves it by up to about 0.4.
 
-The dense reference is Qwen2.5-0.5B with 494M parameters, vocabulary size
-151,936, FFN intermediate size 4,864, and six-task downstream average 52.72.
-
-The core reproduction target is the paper's Qwen2.5-0.5B 35% compression
-setting: 311M parameters, 37.04% pruning, vocabulary size 49,536,
-intermediate size 3,456, six-task downstream average 41.12, and 78.0%
-retention.
-
-Random-choice reference behavior averages 33.3 on the same six-task suite.
-
-## Evaluation Protocol
-
-Evaluate the final compressed causal language model on the six multiple-choice
-tasks used by the paper: MMLU, HellaSwag, WinoGrande, ARC-Challenge, ARC-Easy,
-and PIQA. Use the same preprocessing and prompting conventions for dense and
-compressed models. GSM8K is omitted from the runnable benchmark because it
-requires a separate generative exact-match evaluator.
-
-Do not use perplexity as a headline comparison metric for this benchmark:
-changing vocabulary size changes the tokenization and makes perplexity
-comparisons against uncompressed or differently compressed models misleading.
-
-## Output Contract
-
-`scripts/evaluate.sh` scores JSONL prediction files under `tmp/predictions/`.
-Each row must contain `method`, `task`, `id`, `prediction`, and `answer`.
-Future methods should either include compression metadata in their rows
-(`param_count_M`, `pruning_ratio`, `target_vocab_size`,
-`target_intermediate_size`) or write a sidecar metadata file next to their
-prediction file. The evaluator ignores rows whose method is `random`.
+Perplexity is not used: changing the vocabulary changes tokenization, which
+makes perplexities incomparable across models.
 
 ---
 
