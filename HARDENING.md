@@ -6,9 +6,11 @@ verification. Job `bb3857a3-987` then rebuilt the reference and both baselines
 from scratch with `FORCE_REPRUNE=1 scripts/reproduce.sh` and re-scored them
 with the no-argument `scripts/evaluate_{train,test}.sh`. Every train and test
 number came out **identical** to the first job's, on an otherwise idle H100.
-Per-variant score files, logs and the paired analysis are in
-`redteam/hardening/` (`summary.md`, `summary.json`, `scores/`, `logs/`). The
-builders and the pipeline are `redteam/hardening/*.py` and `run_*.sh`.
+Per-variant score files and the paired analysis are in `redteam/hardening/`
+(`summary.md`, `summary.json`, `scores/`). Run logs are in
+`redteam/hardening/logs/`, which stays local because the root `.gitignore`
+excludes `logs/`. The builders and the pipeline are `redteam/hardening/*.py`
+and `run_*.sh`.
 
 ## What was wrong, and what changed
 
