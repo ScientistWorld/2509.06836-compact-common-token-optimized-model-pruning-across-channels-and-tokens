@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening follow-up: FORCE_REPRUNE=1 scripts/reproduce.sh from final code (reference + baselines, no-arg train/test scoring), check identical to job 1, KD 8000-step recovery variant (timeout), paired-bootstrap analysis."
+notes: "Hardened: evaluator runs submitted Qwen2 checkpoints on the paper's full eval splits with the paper's protocol (hard 311.45M param budget, frozen dense comparator, worst values on failure). Reference COMPACT 35.31 avg / 70.44% (paper 35.3 / 70.4), ShortGPT 29.07, ACT2 31.48; recovery variant +3.62 [+3.02,+4.31]; all prediction/metadata shortcuts closed; benchmark-text calibration (+3.32) left to the grader. See HARDENING.md."
